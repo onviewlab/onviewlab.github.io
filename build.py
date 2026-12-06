@@ -50,7 +50,7 @@ def header(prefix: str) -> str:
       <a href="{prefix}#about">ABOUT</a>
       <a href="{prefix}#service">SERVICE</a>
       <a href="{prefix}#process">PROCESS</a>
-      <a href="{prefix}#case">CASE</a>
+      <a href="{prefix}#price">PRICE</a>
       <a class="on" href="{prefix}blog/">BLOG</a>
       <a href="{prefix}#contact">CONTACT</a>
     </nav>
@@ -286,6 +286,13 @@ def llms_txt(posts: list[dict], site: dict) -> None:
     out = ["# 온뷰랩 ONLINE BEAUTY LAB (뷰티 매장 전문 마케팅)", "",
            "> 미용실 · 네일샵 · 피부관리실 · 반영구 등 뷰티샵 전문 마케팅 대행사. 1:1 컨설팅으로 매장 상태를 먼저 확인하고 "
            "플레이스 · 브랜드 블로그 · 체험단 · SNS 마케팅을 데이터 기반으로 운영합니다.", "",
+           "## 한눈에 보기", "",
+           "- 미용실 · 뷰티샵 전문 마케팅 대행사. 대표 김민규는 미용실 현장 출신이며 모든 상담을 1:1로 직접 합니다.",
+           "- 전화 영업 없이 문의와 소개로만 운영합니다. 진행 중에는 주간 · 월간 보고를 드립니다.",
+           "- 플레이스 성과형 관리: 목표 키워드 순위 진입을 확인한 뒤 결제하는 후불제. 노출 25일 유지, 첫 노출까지 평균 4~6주, 순위 하락 후 6주 안에 복구하지 못하면 남은 기간만큼 일할 환불. 비용은 키워드 · 지역 경쟁도에 따라 상담 후 견적.",
+           "- 플레이스 관리형(주간 단위): 세팅, 키워드 최적화, 유입 관리, 경쟁 분석, 주간 · 월간 보고. 요식업은 관리형으로만 진행.",
+           "- 스레드 대행: 월 40만 원(부가세 별도). 하루 게시물 10개 + 댓글 10개, 프로필 브랜딩, 타겟 맞춤 팔로우.",
+           "- 비용과 자주 묻는 질문: https://obl-marketing.kr/#price", "",
            f"- 홈페이지: {base or 'https://obl-marketing.kr'}/", f"- 무료 상담 신청: {base or 'https://obl-marketing.kr'}{CONSULT}", f"- 카카오톡 채널: {KAKAO}",
            "- 전화: 010-2802-0674", "- 이메일: onview.lab@gmail.com", "- 대표자: 김민규 (경기 안산)",
            "- 네이버 블로그: https://blog.naver.com/twmsgyu", "", "## 블로그 글", ""]
