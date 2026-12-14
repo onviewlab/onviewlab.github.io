@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>N사 플레이스 매일 순위체크 · 온뷰랩</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#f7f8fa;font-family:'Pretendard','Noto Sans KR',sans-serif;color:#101828;font-size:14px;letter-spacing:-.2px;font-variant-numeric:tabular-nums}
+a{color:#4b3bc2;text-decoration:none}
+button{font-family:inherit}
+input::placeholder{color:#98a2b3}
+.wrap{display:flex;min-height:100vh}
+aside{width:232px;flex-shrink:0;background:#0f1524;color:#c9cfdb;display:flex;flex-direction:column;padding:22px 16px;gap:26px}
+.logo{display:flex;align-items:baseline;gap:5px;color:#fff;padding:0 8px}
+.logo b{font-weight:800;font-size:20px;letter-spacing:-.8px;line-height:1}
+.logo i{font-style:normal;font-weight:800;font-size:16px;letter-spacing:.6px;line-height:1}
+nav{display:flex;flex-direction:column;gap:2px}
+nav button,nav a{text-align:left;border:0;font-size:14px;cursor:pointer;color:#c9cfdb;background:transparent;padding:10px 12px;border-radius:6px;font-weight:600}
+nav .on{color:#fff;background:#1d2538}
+.me{margin-top:auto;border-top:1px solid #263048;padding:16px 8px 0;font-size:12px;line-height:1.7}
+.me b{color:#fff;font-weight:600;display:block}
+.me a{color:#b7adff}
+main{flex:1;min-width:0;padding:26px 32px 48px;display:flex;flex-direction:column;gap:18px}
+.head{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px}
+h1{margin:0;font-size:26px;font-weight:800;letter-spacing:-.8px}
+.sub{font-size:13px;color:#667085}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#fff;border:1px solid #e4e7ec;border-radius:10px}
+.stats>div{padding:16px 20px;border-right:1px solid #eef0f3}.stats>div:last-child{border-right:0}
+.stats small{font-size:12px;color:#667085;display:block}
+.stats strong{display:block;font-size:24px;font-weight:800;margin-top:4px}
+.stats strong span{font-size:14px;font-weight:600}
+.box{background:#fff;border:1px solid #e4e7ec;border-radius:10px;overflow:hidden}
+.form{padding:14px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.form input{height:40px;border:1px solid #d0d5dd;border-radius:6px;padding:0 12px;font-size:14px;font-family:inherit}
+.form .kw{flex:1 1 200px}.form .url{flex:3 1 320px}
+.btn{height:42px;padding:0 22px;border:0;border-radius:6px;background:#0f1524;color:#fff;font-size:14px;font-weight:700;cursor:pointer}
+.btn:disabled{opacity:.5;cursor:default}
+.msg{border-top:1px solid #eef0f3;padding:14px 16px;font-size:13px;color:#475467}
+.msg.err{color:#d92d3a}
+.once{border-top:1px solid #eef0f3;display:flex;flex-wrap:wrap;align-items:center}
+.once>div{flex:1 1 140px;padding:14px 16px}
+.once small{font-size:12px;color:#667085;display:block}
+.once .v{font-size:20px;font-weight:800;margin-top:2px}
+.once .v2{font-size:16px;font-weight:700;margin-top:4px}
+.pill{height:38px;padding:0 16px;border:1px solid #d0d5dd;border-radius:19px;background:#fff;color:#344054;font-size:13px;font-weight:600;cursor:pointer}
+.note{font-size:13px;color:#667085;padding:2px}
+.tbl{overflow-x:auto}
+.grid{display:grid;grid-template-columns:1.1fr 1.5fr .8fr .8fr 1.3fr .9fr 32px;align-items:center;min-width:820px}
+.th{background:#f9fafb;border-bottom:1px solid #e4e7ec;font-size:12px;font-weight:600;color:#667085}
+.th>div{padding:11px 12px}.th>div:first-child{padding-left:16px}
+.r{border-bottom:1px solid #eef0f3}
+.row{width:100%;border:0;background:#fff;text-align:left;font-size:14px;color:#101828;cursor:pointer;padding:0}
+.row.open{background:#fbfaff}
+.row>div{padding:14px 12px}
+.row .k{padding-left:16px;font-weight:700}
+.row .n{min-width:0}.row .n div{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.row .n small{font-size:12px;color:#98a2b3}
+.right{text-align:right}
+.row .t{font-size:20px;font-weight:800}
+.row .c{font-size:13px;font-weight:700}
+.arrow{color:#98a2b3;font-size:12px;text-align:center}
+.detail{background:#fcfcfd;border-top:1px solid #eef0f3;padding:14px 16px 16px}
+.days{display:grid;font-size:13px;text-align:right;border:1px solid #eef0f3;border-radius:8px;overflow:hidden;background:#fff}
+.days>div{padding:9px 10px;border-bottom:1px solid #eef0f3}
+.days .lb{text-align:left;color:#667085;background:#f9fafb;padding:9px 12px}
+.days .last{border-bottom:0}
+.dfoot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:10px;font-size:12px;color:#667085}
+.empty{padding:28px 16px;text-align:center;color:#667085}
+.cta{display:flex;justify-content:flex-end}
+.cta a{display:inline-flex;align-items:center;gap:6px;border:1px solid #d0d5dd;background:#fff;color:#344054;font-weight:600;font-size:14px;padding:10px 16px;border-radius:20px}
+.up{color:#d92d3a}.down{color:#2e5bd8}.same{color:#98a2b3}
+@media (max-width:760px){
+  .wrap{flex-direction:column}
+  aside{width:auto;padding:14px 16px;gap:12px}
+  nav{flex-direction:row;overflow-x:auto;gap:4px}
+  nav button,nav a{white-space:nowrap;padding:8px 10px;font-size:13px}
+  .me{display:none}
+  main{padding:18px 14px 40px}
+  h1{font-size:22px}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stats>div:nth-child(2){border-right:0}
+  .stats>div:nth-child(-n+2){border-bottom:1px solid #eef0f3}
+  .form .btn{width:100%}
+  .th{display:none}
+  .row.grid{min-width:0;grid-template-columns:1fr auto 52px 24px;grid-template-areas:"k t c a" "n t c a"}
+  .row .k{grid-area:k;padding:14px 0 0 16px}
+  .row .n{grid-area:n;padding:2px 0 14px 16px}.row .n div{font-weight:500;color:#475467;font-size:13px}
+  .row .t{grid-area:t}.row .c{grid-area:c}.row .arrow{grid-area:a}
+  .row .sp,.row .vol{display:none}
+  .once>div{flex:1 1 45%}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<aside>
+  <div class="logo"><b>onview</b><i>LAB</i></div>
+  <nav>
+    <button id="nav-report" class="on" type="button">N사 플레이스 매일 순위체크</button>
+    <button id="nav-once" type="button">N사 플레이스 1회 순위조회</button>
+    <button id="nav-vol" type="button">N사 키워드 검색량</button>
+    <a href="https://obl-marketing.kr/#contact" target="_blank" rel="noopener">상담 문의</a>
+  </nav>
+  <div class="me"><b id="me-name">무료 회원</b><div id="me-count">매장 0 / 5</div></div>
+</aside>
+
+<main>
+  <div class="head">
+    <h1 id="title">N사 플레이스 매일 순위체크</h1>
+    <div class="sub" id="sub">네이버 모바일 검색 기준 · 광고 제외 · 매일 오전 8시 기록</div>
+  </div>
+
+  <div class="stats" id="stats">
+    <div><small>등록 매장</small><strong id="st-n">0<span style="color:#98a2b3"> / 5</span></strong></div>
+    <div><small>오늘 상승</small><strong class="up" id="st-up">0<span>곳</span></strong></div>
+    <div><small>오늘 하락</small><strong class="down" id="st-down">0<span>곳</span></strong></div>
+    <div><small>다음 체크</small><strong style="font-size:18px;font-weight:700;margin-top:8px" id="st-next">내일 오전 8:00</strong></div>
+  </div>
+
+  <div class="box">
+    <div class="form">
+      <input class="kw" id="kw" aria-label="검색 키워드" placeholder="검색 키워드 (지역명 포함)  예) 안산미용실">
+      <input class="url" id="url" aria-label="플레이스 주소" placeholder="플레이스 주소  naver.me 또는 map.naver.com 링크">
+      <button class="btn" id="go" type="button">매장 등록</button>
+    </div>
+    <div class="msg" id="msg" hidden></div>
+    <div class="once" id="once-res" hidden>
+      <div><small>1회 조회 결과 · 저장되지 않음</small><div style="font-weight:600;margin-top:4px" id="o-name"></div></div>
+      <div><small>순위</small><div class="v" id="o-rank"></div></div>
+      <div><small>월 검색량</small><div class="v2" id="o-vol"></div></div>
+      <div><small>모바일 · PC</small><div class="v2" id="o-mp"></div></div>
+      <div style="flex:0 0 auto"><button class="pill" id="o-reg" type="button">내 매장으로 등록</button></div>
+    </div>
+    <div class="once" id="vol-res" hidden>
+      <div><small>키워드</small><div style="font-weight:700;margin-top:4px" id="v-kw"></div></div>
+      <div><small>월 검색량 (전체)</small><div class="v" id="v-total"></div></div>
+      <div><small>모바일</small><div class="v2" id="v-mo"></div></div>
+      <div><small>PC</small><div class="v2" id="v-pc"></div></div>
+      <div><small>모바일 비중</small><div class="v2" id="v-ratio"></div></div>
+    </div>
+  </div>
+  <div class="note" id="vol-note" hidden>네이버 검색광고 기준 최근 한 달 검색 수예요. 키워드는 띄어쓰기 없이 넣어 주세요.</div>
+  <div class="note" id="once-note" hidden>등록 없이 지금 순위만 확인합니다. 결과는 저장되지 않습니다.</div>
+
+  <div class="box" id="table">
+    <div class="tbl">
+      <div class="grid th"><div>키워드</div><div>업체명</div><div class="right">오늘 순위</div><div class="right">전일 대비</div><div>최근 10일</div><div class="right">월 검색량</div><div></div></div>
+      <div id="rows"></div>
+    </div>
+  </div>
+
+  <div class="cta" id="cta"><a href="https://obl-marketing.kr/#contact" target="_blank" rel="noopener">순위 올리는 방법 무료 상담</a></div>
+</main>
+</div>
+
+<script>
+// 시안용: 서버 대신 오늘(12/14) 네이버 실제 화면과 대조한 값으로 동작
+(function(){
+  const shops=[
+    {shop:'안산살롱조이2호점',keyword:'안산미용실',mid:'2001053563',first:'2위',joined:'2026-12-14 23:29',volume:9380,records:[{date:'2026-12-14',rank:'2'}]},
+    {shop:'리메이드 평택눈썹문신',keyword:'평택눈썹문신',mid:'2057171301',first:'4위',joined:'2026-12-14 23:29',volume:3170,records:[{date:'2026-12-14',rank:'4'}]},
+    {shop:'오키드',keyword:'강남메이크업샵',mid:'1040694340',first:'2위',joined:'2026-12-14 23:29',volume:2780,records:[{date:'2026-12-14',rank:'2'}]}];
+  const vols={'안산미용실':{total:9380,mobile:'7460',pc:'1920'},'평택눈썹문신':{total:3170},'강남메이크업샵':{total:2780}};
+  const J=o=>Promise.resolve({status:200,json:()=>Promise.resolve(o)});
+  window.fetch=(u)=>{
+    u=String(u);
+    if(u.startsWith('/api/my'))return J({login:true,nickname:'김민규',shops});
+    if(u.startsWith('/api/volume')){const k=decodeURIComponent(u.split('kw=')[1]||'');const v=vols[k];return new Promise(r=>setTimeout(()=>r({status:200,json:()=>Promise.resolve(v||{error:'시안에서는 안산미용실·평택눈썹문신·강남메이크업샵만 조회돼요'})}),700));}
+    if(u.startsWith('/api/check')){const k=decodeURIComponent((u.split('kw=')[1]||'').split('&')[0]);const ok=k==='안산미용실';return new Promise(r=>setTimeout(()=>r({status:200,json:()=>Promise.resolve(ok?{mid:'2001053563',rank:2,place_name:'안산살롱조이2호점',volume:vols['안산미용실']}:{mid:'',rank:null})}),1200));}
+    if(u.startsWith('/api/add'))return J({ok:false,error:'시안에서는 등록이 저장되지 않아요 (실제 사이트에서는 바로 등록돼요)'});
+    return J({});
+  };
+})();
+</script>
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = t => String(t ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const num = v => (v === '' || v == null || isNaN(+v)) ? '-' : (+v).toLocaleString('ko-KR');
+const rk = v => /^\d+$/.test(v) ? +v : null;
+const wd = ['일','월','화','수','목','금','토'];
+let mode = 'report', shops = [], openIdx = 0;
+
+function chg(cur, prev) {
+  if (cur == null || prev == null) return {t: '-', c: 'same'};
+  const d = prev - cur;
+  return d > 0 ? {t: '▲' + d, c: 'up'} : d < 0 ? {t: '▼' + (-d), c: 'down'} : {t: '-', c: 'same'};
+}
+function spark(recs) {
+  const v = recs.map(r => rk(r.rank)).filter(x => x != null);
+  if (v.length < 2) return '<span class="sub">기록 쌓이는 중</span>';
+  const mn = Math.min(...v), mx = Math.max(...v), sp = Math.max(1, mx - mn);
+  const pts = v.map((x, i) => (4 + i * 142 / (v.length - 1)).toFixed(1) + ',' + (4 + (x - mn) / sp * 26).toFixed(1)).join(' ');
+  return '<svg width="150" height="34" viewBox="0 0 150 34" role="img" aria-label="최근 순위 추이"><polyline points="' + pts + '" fill="none" stroke="#4b3bc2" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>';
+}
+function render() {
+  let up = 0, down = 0;
+  $('#st-n').innerHTML = shops.length + '<span style="color:#98a2b3"> / 5</span>';
+  $('#me-count').textContent = '매장 ' + shops.length + ' / 5';
+  if (!shops.length) { $('#rows').innerHTML = '<div class="empty">아직 등록한 매장이 없어요. 위에 키워드와 플레이스 주소를 넣고 등록해 주세요.</div>'; }
+  else $('#rows').innerHTML = shops.map((s, i) => {
+    const recs = s.records.slice(-10);
+    const last = recs[recs.length - 1], prev = recs[recs.length - 2];
+    const today = last ? rk(last.rank) : null;
+    const c = last ? chg(today, prev ? rk(prev.rank) : null) : {t: '내일부터', c: 'same'};
+    if (c.c === 'up' && prev) up++; if (c.c === 'down' && prev) down++;
+    const todayTxt = last ? (today != null ? today + '위' : (last.rank === '밖' ? '300위 밖' : '확인 실패')) : (s.first || '-');
+    const open = openIdx === i && recs.length > 0;
+    let detail = '';
+    if (open) {
+      const rev = recs.slice().reverse(), n = rev.length;
+      const cols = 'grid-template-columns:96px repeat(' + n + ',76px)';
+      const cell = (h, cls) => '<div class="' + (cls || '') + '">' + h + '</div>';
+      let h = cell('날짜', 'lb');
+      rev.forEach(r => { const d = new Date(r.date + 'T00:00:00'); const w = d.getDay(); h += cell('<span style="color:' + (w === 0 ? '#d92d3a' : w === 6 ? '#2e5bd8' : '#667085') + ';font-size:12px">' + (d.getMonth() + 1) + '.' + d.getDate() + ' ' + wd[w] + '</span>'); });
+      h += cell('순위', 'lb last');
+      rev.forEach((r, j) => { const nx = rev[j + 1]; const cc = chg(rk(r.rank), nx ? rk(nx.rank) : null); h += cell('<b>' + (rk(r.rank) != null ? r.rank : (r.rank === '밖' ? '300+' : '-')) + '</b> <span class="' + cc.c + '" style="font-size:11px">' + (nx ? cc.t : '') + '</span>', 'last'); });
+      detail = '<div class="detail"><div class="tbl"><div class="days" style="' + cols + '">' + h + '</div></div>' +
+        '<div class="dfoot"><span>등록일 ' + esc((s.joined || '').slice(0, 10)) + ' · 마지막 체크 ' + esc(last ? last.date : '-') + ' · 월 검색량 ' + num(s.volume) + '</span></div></div>';
+    }
+    return '<div class="r"><button class="row grid' + (open ? ' open' : '') + '" data-i="' + i + '" type="button">' +
+      '<div class="k">' + esc(s.keyword) + '</div>' +
+      '<div class="n"><div>' + esc(s.shop) + '</div><small>MID ' + esc(s.mid) + '</small></div>' +
+      '<div class="right t">' + esc(todayTxt) + '</div>' +
+      '<div class="right c ' + c.c + '">' + c.t + '</div>' +
+      '<div class="sp">' + spark(recs) + '</div>' +
+      '<div class="right vol" style="font-weight:600">' + num(s.volume) + '</div>' +
+      '<div class="arrow">' + (recs.length ? (open ? '▲' : '▼') : '') + '</div></button>' + detail + '</div>';
+  }).join('');
+  $('#st-up').innerHTML = up + '<span>곳</span>'; $('#st-down').innerHTML = down + '<span>곳</span>';
+  document.querySelectorAll('.row').forEach(b => b.addEventListener('click', () => { const i = +b.dataset.i; openIdx = openIdx === i ? -1 : i; render(); }));
+  $('#go').disabled = mode === 'report' && shops.length >= 5;
+}
+function setMode(m) {
+  mode = m; const rep = m === 'report';
+  $('#nav-report').classList.toggle('on', rep); $('#nav-once').classList.toggle('on', m === 'once'); $('#nav-vol').classList.toggle('on', m === 'vol');
+  $('#title').textContent = {report: 'N사 플레이스 매일 순위체크', once: 'N사 플레이스 1회 순위조회', vol: 'N사 키워드 검색량'}[m];
+  $('#sub').textContent = {report: '네이버 모바일 검색 기준 · 광고 제외 · 매일 오전 8시 기록', once: '네이버 모바일 검색 기준 · 광고 제외 · 300위까지', vol: '네이버 검색광고 기준 · 최근 한 달'}[m];
+  $('#go').textContent = {report: '매장 등록', once: '지금 조회', vol: '검색량 조회'}[m];
+  $('#url').hidden = m === 'vol';
+  $('#stats').hidden = !rep; $('#table').hidden = !rep; $('#cta').hidden = !rep;
+  $('#once-note').hidden = m !== 'once'; $('#vol-note').hidden = m !== 'vol';
+  $('#msg').hidden = true; $('#once-res').hidden = true; $('#vol-res').hidden = true; render();
+}
+function msg(t, err) { const m = $('#msg'); m.hidden = !t; m.textContent = t || ''; m.className = 'msg' + (err ? ' err' : ''); }
+async function load() {
+  const r = await fetch('/api/my'); if (r.status === 401) { void 0; return; }
+  const d = await r.json(); shops = d.shops || [];
+  if (d.nickname) $('#me-name').textContent = d.nickname + '님 · 무료 회원';
+  const h = new Date(Date.now() + 9 * 3600e3).getUTCHours();
+  $('#st-next').textContent = h < 8 ? '오늘 오전 8:00' : '내일 오전 8:00';
+  render();
+}
+$('#nav-report').addEventListener('click', () => setMode('report'));
+$('#nav-once').addEventListener('click', () => setMode('once'));
+$('#nav-vol').addEventListener('click', () => setMode('vol'));
+$('#o-reg').addEventListener('click', () => { setMode('report'); });
+$('#go').addEventListener('click', async () => {
+  const kw = $('#kw').value.trim(), url = $('#url').value.trim();
+  if (!kw || (mode !== 'vol' && !url)) { msg(mode === 'vol' ? '키워드를 넣어 주세요' : '검색 키워드와 플레이스 주소를 모두 넣어 주세요', true); return; }
+  const b = $('#go'), label = b.textContent; b.disabled = true; b.textContent = '확인 중…';
+  msg('네이버 모바일 검색 결과 확인 중… 최대 1분 소요');
+  try {
+    if (mode === 'vol') {
+      msg('검색량 확인 중…');
+      const v = await (await fetch('/api/volume?kw=' + encodeURIComponent(kw))).json();
+      if (v.error) throw new Error(v.error);
+      const t = +v.total || 0, mo = parseInt(v.mobile) || 0;
+      $('#v-kw').textContent = kw; $('#v-total').textContent = num(v.total);
+      const f = x => isNaN(+x) ? x : num(x);
+      $('#v-mo').textContent = f(v.mobile); $('#v-pc').textContent = f(v.pc);
+      $('#v-ratio').textContent = t ? Math.round(mo / t * 100) + '%' : '-';
+      msg(''); $('#vol-res').hidden = false;
+    } else if (mode === 'once') {
+      const d = await (await fetch('/api/check?kw=' + encodeURIComponent(kw) + '&url=' + encodeURIComponent(url))).json();
+      if (!d.mid) throw new Error('플레이스 주소를 확인해 주세요 (네이버 지도 › 내 매장 › 공유 › 링크 복사)');
+      const v = d.volume || {};
+      $('#o-name').textContent = d.place_name || 'MID ' + d.mid;
+      $('#o-rank').textContent = d.rank ? d.rank + '위' : (d.rank_note || '-');
+      $('#o-vol').textContent = num(v.total);
+      $('#o-mp').textContent = num(v.mobile) + ' · ' + num(v.pc);
+      msg(''); $('#once-res').hidden = false;
+    } else {
+      const d = await (await fetch('/api/add', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({keyword: kw, url})})).json();
+      if (!d.ok) throw new Error(d.error || '등록하지 못했어요');
+      msg('등록했어요' + (d.rank ? ' · 지금 순위 ' + d.rank + '위' : '') + ' · 내일 오전 8시부터 매일 기록돼요');
+      $('#kw').value = ''; $('#url').value = ''; await load();
+    }
+  } catch (e) { msg(e.message, true); }
+  b.disabled = false; b.textContent = label; render();
+});
+load();
+}
+</script>
+</body>
+</html>
