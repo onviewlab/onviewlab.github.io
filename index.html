@@ -486,6 +486,9 @@ body.pre .mbar{transform:translateX(140%);opacity:0}
   .ft-bot{padding-bottom:0}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}}
+.stats.s3{grid-template-columns:repeat(3,1fr)}
+.case.solo{max-width:680px}
+@media (max-width:760px){.stats.s3{gap:10px}.stats.s3 .stat{padding:20px 14px}.stats.s3 .n{font-size:clamp(26px,8.4vw,36px)}}
 </style>
 </head>
 <body>
@@ -633,6 +636,16 @@ body.pre .mbar{transform:translateX(140%);opacity:0}
   </section>
 
 
+  <section class="blk" style="padding-top:0">
+    <div class="wrap">
+      <div class="stats s3">
+        <div class="stat rv"><div class="n"><span data-to="100">0</span><small>+</small></div><p>함께한 매장</p></div>
+        <div class="stat rv"><div class="n"><span data-to="92">0</span><small>%</small></div><p>재계약률</p></div>
+        <div class="stat rv"><div class="n">4~7<small>주</small></div><p>첫 노출까지 평균</p></div>
+      </div>
+    </div>
+  </section>
+
   <section class="blk" id="process" style="padding-top:0">
     <div class="wrap">
       <div class="head rv">
@@ -646,6 +659,13 @@ body.pre .mbar{transform:translateX(140%);opacity:0}
         <div class="step rv"><span class="no">03</span><h4>필요한 것만 실행</h4><p>PLACE · BLOG · SNS · 체험단 중 효과가 큰 순서대로 진행합니다.</p></div>
         <div class="step rv"><span class="no">04</span><h4>예약 전환</h4><p>노출이 예약으로 이어지는지 매주 리포트로 확인하고 조정합니다.</p></div>
       </div>
+    </div>
+  </section>
+
+  <section class="blk" id="case" style="padding-top:0">
+    <div class="wrap">
+      <div class="head rv"><div><span class="lbl">Case</span><h2>숫자로 확인하는 <em>변화</em></h2></div><p>플레이스 순위가 오르면 예약이 달라집니다.</p></div>
+      <article class="case rv solo" data-pts="2,2,3,3,4,5,6,7,7"><div class="vis"><div class="ctop"><span class="tag">뷰티샵 · 네이버 플레이스</span></div><div class="big">2→7건<small>하루 예약 건수</small></div><svg class="chart" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true"></svg><div class="ba"><div><span>BEFORE</span><b>하루 2건</b></div><i>→</i><div><span>AFTER</span><b class="up">하루 7건</b></div></div></div><div class="txt"><h3>플레이스 순위 상승 후 예약 증가</h3><p>플레이스 순위가 오른 뒤 하루 예약이 2건에서 7건으로 늘었습니다.</p></div></article>
     </div>
   </section>
 
