@@ -384,6 +384,7 @@ body.pre .mbar{transform:translateX(140%);opacity:0}
 .rk-btn{height:56px;border:0;border-radius:14px;background:#FEE500;color:#191600;font:700 16px var(--kr);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
 .rk-btn svg{width:18px;height:18px;fill:currentColor}
 .rk-note{font-size:13px;color:var(--mute)}
+.rk-time{margin:4px 0 0;font-size:15px;font-weight:700;color:#fff;text-align:center;word-break:keep-all}
 @media (max-width:860px){.rk-card{grid-template-columns:1fr;gap:28px}}
 @media (max-width:760px){.hero .hero-cta .btn{flex:1 1 40%;white-space:nowrap}.hero .hero-cta .btn:nth-child(3){flex-basis:100%}}
 
@@ -582,6 +583,7 @@ body.pre .mbar{transform:translateX(140%);opacity:0}
         <form class="rk-f" id="rkForm">
           <label for="rk-kw">검색 키워드<input id="rk-kw" placeholder="예) 안산미용실"><span class="rk-note">지역명을 넣어주세요 (예: 부산서면미용실)</span></label>
           <label for="rk-url">플레이스 주소<input id="rk-url" placeholder="naver.me 링크 붙여넣기"></label>
+          <p class="rk-time">순위체크 회원가입은 약 1분 정도 소요됩니다.</p>
           <button class="rk-btn" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4C7 4 3 7.1 3 11c0 2.5 1.7 4.7 4.2 5.9L6.5 20l3.6-2.3c.6.1 1.2.1 1.9.1 5 0 9-3.1 9-6.9S17 4 12 4z"/></svg>카카오로 시작하고 순위 확인</button>
           <span class="rk-note">모바일 검색 기준 · 광고 제외 · 최대 1분 소요</span>
         </form>
