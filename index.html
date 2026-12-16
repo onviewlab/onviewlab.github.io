@@ -185,13 +185,12 @@ footer .logo svg{height:24px}
 .st-l{min-width:0}.st-l .stats.s3{margin-top:clamp(28px,4vw,64px)!important;gap:12px;max-width:680px}.st-l .stats.s3 .stat{padding:18px 20px 16px}.st-l .stat .n{font-size:clamp(30px,3.6vw,52px)}.st-l .stats.s3 .stat p{margin-top:8px;font-size:15px;line-height:1.4;white-space:nowrap}
 @media (max-width:760px){.st-l .stats.s3{gap:8px}.st-l .stats.s3 .stat{padding:13px 10px 11px;border-radius:16px}.st-l .stats.s3 .stat p{margin-top:5px;font-size:clamp(11px,3.15vw,13px);letter-spacing:-.05em}}
 @media (min-width:861px){.st-grid{align-items:start}.st-big{padding-top:clamp(0px,2.6vw,40px)}}
-.st-mq{display:none}
-@media (max-width:760px){.st-rev{display:none}.st-mq{display:grid;gap:8px;margin:0 calc(var(--gutR)*-1) 10px calc(var(--gutL)*-1);overflow:hidden;opacity:.82;pointer-events:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
-.mq-r{overflow:hidden}.mq-t{display:flex;width:max-content;will-change:transform;animation:mq 38s linear infinite}.mq-t img{display:block;height:150px;width:auto;max-width:none;flex:none}
-.mq-2{animation-duration:54s;animation-direction:reverse}.mq-3{animation-duration:30s}}
+.st-mq{display:grid;gap:10px;margin-bottom:10px;overflow:hidden;border-radius:14px;pointer-events:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.mq-t{display:flex;width:max-content;will-change:transform;backface-visibility:hidden;-webkit-backface-visibility:hidden;animation:mq 38s linear infinite}.mq-t img{display:block;height:170px;width:auto;max-width:none;flex:none}
+.mq-2{animation-duration:54s;animation-direction:reverse}.mq-3{animation-duration:30s}
+@media (max-width:760px){.st-mq{gap:8px;margin:0 calc(var(--gutR)*-1) 10px calc(var(--gutL)*-1);border-radius:0}.mq-t img{height:150px}}
 .st-mq .mq-t{animation:mq 38s linear infinite!important}.st-mq .mq-2{animation-duration:54s!important;animation-direction:reverse!important}.st-mq .mq-3{animation-duration:30s!important}
-@keyframes mq{to{transform:translateX(-50%)}}
-.st-rev{margin-bottom:10px;pointer-events:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.st-rev img{display:block;width:100%;height:auto;opacity:.82}
+@keyframes mq{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
 .st-keys{display:flex;gap:10px;flex-wrap:wrap}
 .st-keys b{font:700 13px var(--latin);letter-spacing:.06em;padding:8px 14px;border-radius:999px;border:1px solid var(--line);color:var(--fg)}
 @media (max-width:860px){.st-grid{grid-template-columns:1fr;gap:28px}}
@@ -619,7 +618,6 @@ body.pre .mbar{transform:translateX(140%);opacity:0}
         <div class="stat rv"><div class="n">4~7<small>주</small></div><p>첫 노출까지 평균</p></div>
       </div></div>
         <div class="st-side rv">
-          <div class="st-rev"><img src="img/reviews-s.webp" width="960" height="1051" alt="온뷰랩과 함께한 원장님들의 카카오톡 리뷰 모음" loading="lazy" draggable="false"></div>
           <div class="st-mq"><div class="mq-r"><div class="mq-t mq-1"><img src="img/reviews-m1.webp" width="3223" height="420" alt="온뷰랩과 함께한 원장님들의 카카오톡 리뷰" draggable="false"><img src="img/reviews-m1.webp" width="3223" height="420" alt="" draggable="false"></div></div><div class="mq-r"><div class="mq-t mq-2"><img src="img/reviews-m2.webp" width="3600" height="420" alt="" draggable="false"><img src="img/reviews-m2.webp" width="3600" height="420" alt="" draggable="false"></div></div><div class="mq-r"><div class="mq-t mq-3"><img src="img/reviews-m3.webp" width="3535" height="420" alt="" draggable="false"><img src="img/reviews-m3.webp" width="3535" height="420" alt="" draggable="false"></div></div></div>
           <p>손님은 광고보다 검색 결과를 먼저 봅니다. 온뷰랩은 매장이 잘 보이는지부터 진단하고, 필요한 것만 실행합니다.</p>
           <p>모든 상담을 대표가 1:1로 직접 합니다. 전화 영업 없이 문의와 소개로만 운영합니다.</p>
