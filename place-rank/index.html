@@ -20,8 +20,8 @@
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="stylesheet" href="../style.css">
 <style>
-.pr-hero{padding:72px 0 80px}.pr-hero .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:center}
-.pr-hero h1{font-size:clamp(29px,3.7vw,46px);line-height:1.25;letter-spacing:-.035em;margin:0 0 18px;font-weight:800}
+.pr-hero{padding:72px 0 80px}.pr-hero .wrap{max-width:960px;display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center}
+.pr-hero h1{font-size:clamp(29px,3.4vw,40px);line-height:1.25;letter-spacing:-.035em;margin:0 0 18px;font-weight:800}
 .pr-hero .lead{margin:0 0 24px;color:var(--ink-2);font-size:18px}
 .pr-facts{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:0 28px;margin:0}
 .pr-facts dt{font-size:14px;color:var(--ink-2)}.pr-facts dd{margin:0;font-size:20px;font-weight:800}
@@ -32,13 +32,13 @@
 .pr-form small{font-size:13.5px;font-weight:400;color:var(--ink-2)}
 .pr-form button{height:56px;border:0;border-radius:14px;background:var(--kakao);color:var(--kakao-ink);font:inherit;font-weight:700;cursor:pointer}
 .pr-form p{margin:0;font-size:13.5px;color:var(--ink-2)}
-.pr-body{max-width:760px;margin:0 auto;padding:0 20px 88px}
+.pr-body{max-width:960px;margin:0 auto;padding:0 20px 88px}
 .pr-body h2{font-size:clamp(24px,3vw,30px);line-height:1.4;letter-spacing:-.02em;margin:64px 0 14px}.pr-body h2:first-child{margin-top:0}
-.pr-body p,.pr-body li{color:var(--ink-2)}.pr-body p{margin:0 0 16px}.pr-body strong{color:#fff}
+.pr-body p,.pr-body li{color:var(--ink-2)}.pr-body p{margin:0 0 16px;max-width:720px}.pr-body strong{color:#fff}
 .pr-body ol{margin:0 0 16px;padding-left:22px}.pr-body li{margin:0 0 10px}
 .pr-body details{border-top:1px solid var(--line)}.pr-body details:last-of-type{border-bottom:1px solid var(--line)}
 .pr-body summary{padding:18px 0;font-weight:700;cursor:pointer}.pr-body details p{padding:0 0 4px}
-.pr-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.pr-fine{font-size:13.5px;margin-top:40px!important}
+.pr-blog .post-card h3{color:#fff}.pr-blog .post-card p{margin:0}.pr-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.pr-fine{font-size:13.5px;margin-top:40px!important}
 @media(max-width:760px){.qbar{display:none}}
 @media(max-width:860px){.pr-hero{padding:40px 0 64px}.pr-hero .wrap{grid-template-columns:minmax(0,1fr);gap:32px}.pr-form{padding:20px}.pr-facts{gap:0 22px}}
 </style>
@@ -94,6 +94,18 @@
   <details><summary>제가 직접 검색한 순위와 조금 다른데요?</summary><p>네이버 검색 결과는 검색하는 위치나 기기, 시간에 따라 달라질 수 있습니다. 온뷰랩은 모바일 기준으로, 광고로 올라온 매장을 빼고 순서를 셉니다. 직접 세어보실 때도 '광고' 표시가 붙은 매장은 빼고 비교해 보세요.</p></details>
   <details><summary>300위 안에 없다고 나오면 어떻게 하나요?</summary><p>키워드가 매장 지역이나 업종과 맞는지 먼저 확인해 보세요. '미용실'보다는 '안산미용실'처럼 지역명을 붙인 키워드로 다시 조회해 보시는 것이 좋습니다.</p></details>
   <details><summary>뷰티샵이 아니어도 쓸 수 있나요?</summary><p>네, 네이버 플레이스에 등록된 매장이라면 음식점, 카페, 학원 등 업종에 상관없이 조회하실 수 있습니다.</p></details>
+  <h2>순위체크 블로그</h2>
+  <div class="pr-blog">
+    <!--RANKPOSTS-->
+    <div class="grid grid-2">
+      <a class="card post-card" href="../blog/place-rank-check.html">
+        <div class="meta">순위체크 · 2026. 12. 16.</div>
+        <h3>플레이스 순위조회, 직접 세면 왜 자꾸 다르게 나올까요</h3>
+        <p>플레이스 순위조회를 휴대폰으로 하면 볼 때마다 숫자가 달라집니다. 순위가 다르게 보이는 이유와 같은 기준으로 확인하는 방법, 조회한 다음 무엇을 봐야 하는지 정리했습니다.</p>
+      </a>
+    </div>
+    <!--/RANKPOSTS-->
+  </div>
   <h2>순위가 낮은 이유가 궁금하시다면</h2>
   <p>매장마다 손봐야 할 곳이 다릅니다. 조회하신 키워드와 순위를 알려주시면 대표가 직접 플레이스를 살펴보고 먼저 고칠 부분을 말씀드리겠습니다.</p>
   <div class="pr-cta"><a class="btn btn-a" href="/#contact">무료 상담 신청</a><a class="btn btn-kakao" href="https://pf.kakao.com/_xjvXxfX" target="_blank" rel="noopener">카카오톡으로 물어보기</a></div>

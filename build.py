@@ -148,6 +148,7 @@ def banned_in(post: dict) -> list[str]:
 
 def inline(s: str) -> str:
     s = html.escape(s, quote=False)
+    s = re.sub(r"\[([^\]]+)\]\((/[a-z0-9/-]*)\)", r'<a href="\2">\1</a>', s)   # [글자](/우리-페이지/) 만 링크로
     return re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", s)
 
 
@@ -372,6 +373,20 @@ def feed(posts: list[dict], site: dict) -> None:
         + "\n".join(items) + "\n</channel>\n</rss>\n", encoding="utf-8")
 
 
+def update_rank_page(posts: list[dict]) -> None:
+    """category 가 '순위체크' 인 글을 place-rank/index.html 아래에 카드로 보여준다 (첫 화면 블로그 칸과 같은 모양, 새 글이 앞)."""
+    page = ROOT / "place-rank" / "index.html"
+    picks = [p for p in posts if p["category"] == "순위체크"]
+    if not page.exists() or not picks:
+        return
+    cards = "\n".join(card(p, "../blog/") for p in picks)
+    block = f"<!--RANKPOSTS-->\n    <div class=\"grid grid-2\">\n{cards}\n    </div>\n    <!--/RANKPOSTS-->"
+    text = page.read_text(encoding="utf-8")
+    new, n = re.subn(r"<!--RANKPOSTS-->.*?<!--/RANKPOSTS-->", lambda _m: block, text, flags=re.S)
+    if n == 1:
+        page.write_text(new, encoding="utf-8")
+
+
 def main() -> None:
     site = load_site()
     posts = [parse(f) for f in sorted(POSTS.glob("*.txt"))]
@@ -396,6 +411,7 @@ def main() -> None:
         (BLOG / f"{p['slug']}.html").write_text(post_page(p, site), encoding="utf-8")
     (BLOG / "index.html").write_text(blog_index(posts), encoding="utf-8")
     update_home(posts)
+    update_rank_page(posts)
     sitemap(posts, site)
     robots(site)
     llms_txt(posts, site)
