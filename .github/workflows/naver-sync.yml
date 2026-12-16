@@ -24,15 +24,15 @@ jobs:
   sync:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5
         with:
           python-version: "3.12"
 
       - name: 새 글 가져오기
         run: |
-          pip install --quiet truststore
+          pip install --quiet truststore==0.10.4
           python naver_auto.py | tee sync.log
 
       - name: 홈페이지 다시 만들기
@@ -63,5 +63,5 @@ jobs:
           GSC_SERVICE_ACCOUNT: ${{ secrets.GSC_SERVICE_ACCOUNT || secrets.YOUR_SECRET_NAME }}
         run: |
           sleep 90   # GitHub Pages 에 새 글이 반영될 때까지 잠깐 기다림
-          pip install --quiet google-auth requests
+          pip install --quiet google-auth==2.63.7 requests==2.34.2
           python gsc_sitemap.py || true
