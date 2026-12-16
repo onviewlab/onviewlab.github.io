@@ -184,12 +184,14 @@ footer .logo svg{height:24px}
 .st-side p{margin:0;color:var(--fg-2);font-size:17px;max-width:34ch}
 .st-l{min-width:0}.st-l .stats.s3{margin-top:clamp(28px,4vw,64px)!important;gap:12px;max-width:680px}.st-l .stats.s3 .stat{padding:18px 20px 16px}.st-l .stat .n{font-size:clamp(30px,3.6vw,52px)}.st-l .stats.s3 .stat p{margin-top:8px;font-size:15px;line-height:1.4;white-space:nowrap}
 @media (max-width:760px){.st-l .stats.s3{gap:8px}.st-l .stats.s3 .stat{padding:13px 10px 11px;border-radius:16px}.st-l .stats.s3 .stat p{margin-top:5px;font-size:clamp(11px,3.15vw,13px);letter-spacing:-.05em}}
-@media (min-width:861px){.st-grid{align-items:start}.st-big{padding-top:clamp(0px,2.6vw,40px)}}
+@media (min-width:861px){.st-grid{align-items:start;grid-template-columns:minmax(0,1fr) minmax(0,1.16fr);gap:clamp(28px,3vw,44px)}.st-big{font-size:clamp(38px,5.3vw,76px)}.st-side{grid-column:2}}
 .st-mq{display:grid;gap:10px;margin-bottom:10px;overflow:hidden;border-radius:14px;pointer-events:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .mq-t{display:flex;width:max-content;will-change:transform;backface-visibility:hidden;-webkit-backface-visibility:hidden;animation:mq 38s linear infinite}.mq-t img{display:block;height:170px;width:auto;max-width:none;flex:none}
 .mq-2{animation-duration:54s;animation-direction:reverse}.mq-3{animation-duration:30s}
 @media (max-width:760px){.st-mq{gap:8px;margin:0 calc(var(--gutR)*-1) 10px calc(var(--gutL)*-1);border-radius:0}.mq-t img{height:150px}}
 .st-mq .mq-t{animation:mq 38s linear infinite!important}.st-mq .mq-2{animation-duration:54s!important;animation-direction:reverse!important}.st-mq .mq-3{animation-duration:30s!important}
+@media (min-width:861px){.mq-t img{height:clamp(170px,16vw,226px)}}
+@media (max-width:760px){.grain{inset:0;animation:none}#cur{display:none}}
 @keyframes mq{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
 .st-keys{display:flex;gap:10px;flex-wrap:wrap}
 .st-keys b{font:700 13px var(--latin);letter-spacing:.06em;padding:8px 14px;border-radius:999px;border:1px solid var(--line);color:var(--fg)}
@@ -783,6 +785,6 @@ body.pre .mbar{transform:translateX(140%);opacity:0}
 
 <script src="js/gsap.min.js"></script>
 <script src="js/ScrollTrigger.min.js"></script>
-<script src="js/home.js?v=1"></script>
+<script src="js/home.js?v=2"></script>
 </body>
 </html>

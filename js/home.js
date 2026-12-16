@@ -3,6 +3,7 @@
   const body=document.body, reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const hasG=!!window.gsap; if(hasG&&window.ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
   const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+  const small=innerWidth<=760; /* 휴대폰: 배경 그리기를 줄여 스크롤·움직임이 끊기지 않게 */
 
   /* 헤드라인 글자 분리 */
   $$('.h1 .sp').forEach(el=>{const t=el.textContent;el.textContent='';[...t].forEach(ch=>{const s=document.createElement('span');s.className='c';s.textContent=ch;el.appendChild(s);});});
@@ -14,10 +15,12 @@
     {x:.82,w:.14,c:[150,130,70],a:.18,sp:.00022,ph:2.1},{x:.92,w:.07,c:[110,155,255],a:.18,sp:.00038,ph:3.4},
     {x:.45,w:.18,c:[60,90,160],a:.12,sp:.00018,ph:4.2},{x:.08,w:.12,c:[80,110,200],a:.09,sp:.00025,ph:5.0}];
   function lsize(){const d=Math.min(1.5,devicePixelRatio||1)*.5;LW=innerWidth;LH=innerHeight;lc.width=LW*d;lc.height=LH*d;lg.setTransform(d,0,0,d,0,0);}
-  lsize();addEventListener('resize',lsize);
+  lsize();let lw0=innerWidth,lLast=-1e3;const lgap=small?48:30;addEventListener('resize',()=>{if(small&&innerWidth===lw0)return;lw0=innerWidth;lsize();});
   addEventListener('pointermove',e=>{mxT=e.clientX/innerWidth;myT=e.clientY/innerHeight;});
   function ldraw(t){
-    mx+=(mxT-mx)*.04;my+=(myT-my)*.04;lg.clearRect(0,0,LW,LH);lg.globalCompositeOperation='lighter';
+    if(!reduce)requestAnimationFrame(ldraw);
+    if(t-lLast<lgap)return;lLast=t;
+    mx+=(mxT-mx)*.08;my+=(myT-my)*.08;lg.clearRect(0,0,LW,LH);lg.globalCompositeOperation='lighter';
     const sp=scrollY/innerHeight;
     for(const b of beams){
       const sway=Math.sin(t*b.sp+b.ph)*.06+(mx-.5)*.08*(b.x-.2)+Math.sin(sp*1.5+b.ph)*.03;
@@ -28,7 +31,6 @@
     }
     lg.globalCompositeOperation='source-over';
     const v=lg.createLinearGradient(0,0,0,LH);v.addColorStop(0,'rgba(10,11,11,.3)');v.addColorStop(.55,'rgba(10,11,11,0)');v.addColorStop(1,'rgba(10,11,11,.6)');lg.fillStyle=v;lg.fillRect(0,0,LW,LH);
-    if(!reduce)requestAnimationFrame(ldraw);
   }
   requestAnimationFrame(ldraw);
 
@@ -45,11 +47,14 @@
     P.push({tx,ty,tz,sx:rad*Math.sin(ph)*Math.cos(s),sy:rad*Math.sin(ph)*Math.sin(s),sz:rad*Math.cos(ph),u,core,d:Math.random()*.35,w:Math.random()*6.28});
   }
   function osize(){od=Math.min(2,devicePixelRatio||1);OW=oc.clientWidth;OH=oc.clientHeight;oc.width=OW*od;oc.height=OH*od;og.setTransform(od,0,0,od,0,0);}
-  osize();addEventListener('resize',osize);
+  osize();let ow0=innerWidth;addEventListener('resize',()=>{if(small&&innerWidth===ow0)return;ow0=innerWidth;osize();});
   const orb={form:0,scroll:0};let rot=0,pmx=-9e3,pmy=-9e3;
   $('#hero').addEventListener('pointermove',e=>{const r=oc.getBoundingClientRect();pmx=e.clientX-r.left;pmy=e.clientY-r.top;});
   $('#hero').addEventListener('pointerleave',()=>{pmx=pmy=-9e3;});
+  let oOn=true,oRun=true;
+  if(!reduce&&'IntersectionObserver' in window)new IntersectionObserver(es=>{oOn=es[es.length-1].isIntersecting;if(oOn&&!oRun){oRun=true;requestAnimationFrame(odraw);}}).observe(oc);
   function odraw(t){
+    if(!oOn){oRun=false;return;}
     og.clearRect(0,0,OW,OH);
     const wide=OW>900, cxp=wide?OW*.72:OW*.5, cyp=wide?OH*.5:OH*.3;
     const sc=Math.min(OW,OH)*(wide?.30:.36)*(1+orb.scroll*.6);
@@ -228,7 +233,7 @@ void main(){
   /* 커서 + 마그네틱 버튼 */
   const cur=$('#cur');let cx=0,cy=0,tx=0,ty=0;
   addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY;});
-  (function mv(){cx+=(tx-cx)*.22;cy+=(ty-cy)*.22;cur.style.transform=`translate(${cx}px,${cy}px)`;requestAnimationFrame(mv);})();
+  if(matchMedia('(hover:hover) and (pointer:fine)').matches)(function mv(){cx+=(tx-cx)*.22;cy+=(ty-cy)*.22;cur.style.transform=`translate(${cx}px,${cy}px)`;requestAnimationFrame(mv);})();
   $$('a,button,.case,.scard').forEach(el=>{el.addEventListener('pointerenter',()=>cur.classList.add('big'));el.addEventListener('pointerleave',()=>cur.classList.remove('big'));});
   $$('.mag').forEach(b=>{
     b.addEventListener('pointermove',e=>{if(reduce)return;const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.25}px,${(e.clientY-r.top-r.height/2)*.35}px)`;});
@@ -266,19 +271,19 @@ void main(){
     gsap.to('#heroIn',{yPercent:-18,opacity:.15,ease:'none',scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom top',scrub:true}});
     gsap.to(orb,{scroll:1,ease:'none',scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom top',scrub:true}});
     /* 대형 텍스트 양방향 */
-    gsap.fromTo('#g1',{xPercent:0},{xPercent:-35,ease:'none',scrollTrigger:{trigger:'.giant',start:'top bottom',end:'bottom top',scrub:true}});
-    gsap.fromTo('#g2',{xPercent:-35},{xPercent:0,ease:'none',scrollTrigger:{trigger:'.giant',start:'top bottom',end:'bottom top',scrub:true}});
+    gsap.fromTo('#g1',{xPercent:0},{xPercent:-35,ease:'none',scrollTrigger:{trigger:'.giant',start:'top bottom',end:'bottom top',scrub:.7}});
+    gsap.fromTo('#g2',{xPercent:-35},{xPercent:0,ease:'none',scrollTrigger:{trigger:'.giant',start:'top bottom',end:'bottom top',scrub:.7}});
     /* 문장 채우기 */
     gsap.from('#stmt .ln > span',{yPercent:110,rotate:3,duration:1.3,ease:'expo.out',stagger:.12,scrollTrigger:{trigger:'#stmt',start:'top 80%'}});
     /* 쌓이는 카드 */
     const cards=$$('.scard');
     cards.forEach((c,i)=>{if(i===cards.length-1)return;
-      gsap.to(c,{scale:.9-.0*i,opacity:.35,filter:'blur(2px)',ease:'none',scrollTrigger:{trigger:cards[i+1],start:'top bottom',end:'top 20%',scrub:true}});});
+      gsap.to(c,{scale:.9-.0*i,opacity:.35,...(small?{}:{filter:'blur(2px)'}),ease:'none',scrollTrigger:{trigger:cards[i+1],start:'top bottom',end:'top 20%',scrub:true}});});
     cards.forEach(c=>gsap.from(c.querySelector('.en'),{xPercent:-12,opacity:0,duration:1.2,ease:'expo.out',scrollTrigger:{trigger:c,start:'top 75%'}}));
     /* 일반 등장 */
     $$('.rv').forEach(el=>gsap.from(el,{y:70,opacity:0,duration:1.2,ease:'expo.out',scrollTrigger:{trigger:el,start:'top 88%',onEnter:()=>el.querySelectorAll('[data-to]').forEach(countUp)}}));
     /* 프로세스 진행 바 */
-    gsap.to('#pbar',{scaleX:1,ease:'none',scrollTrigger:{trigger:'#proc',start:'top 80%',end:'bottom 50%',scrub:true}});
+    gsap.to('#pbar',{scaleX:1,ease:'none',scrollTrigger:{trigger:'#proc',start:'top 80%',end:'bottom 50%',scrub:.7}});
     /* 케이스 가로 스크롤 */
     const mm=gsap.matchMedia();
     mm.add('(min-width:761px)',()=>{
