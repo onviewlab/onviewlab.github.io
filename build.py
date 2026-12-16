@@ -32,7 +32,7 @@ ROOT = Path(__file__).resolve().parent
 POSTS = ROOT / "posts"
 BLOG = ROOT / "blog"
 # 기존 홈페이지(obl-marketing.kr)와 같은 연락처를 쓴다
-KAKAO = "http://pf.kakao.com/_xjvXxfX"
+KAKAO = "https://pf.kakao.com/_xjvXxfX"
 CONSULT = "/#contact"   # 2026-09-22 사용자: 블로그 상담 버튼도 홈페이지 신청 칸으로 (메일 · 카톡 알림이 한곳에 모이게)
 TEL = "tel:+821028020674"
 
@@ -63,14 +63,15 @@ QBAR = f"""<div class="telpop" id="telPop" role="dialog" aria-label="전화 상�
   <span class="k2">대표 직통 · 월~금 09:00~19:00</span>
   <a class="num" href="{TEL}">010-2802-0674</a>
   <span class="h">번호를 누르면 바로 전화가 연결됩니다</span>
-  <button type="button" class="x" aria-label="닫기" onclick="this.parentNode.hidden=true">×</button>
+  <button type="button" class="x" aria-label="닫기" data-telpop="close">×</button>
 </div>
 <nav class="qbar" aria-label="빠른 상담">
   <a href="{CONSULT}"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg>상담 신청</a>
   <a class="k" href="{KAKAO}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" class="fill"><path d="M12 4C7 4 3 7.1 3 11c0 2.5 1.7 4.7 4.2 5.9L6.5 20l3.6-2.3c.6.1 1.2.1 1.9.1 5 0 9-3.1 9-6.9S17 4 12 4z"/></svg>실시간 상담</a>
   <a class="b" href="/company-profile.pdf" target="_blank" rel="noopener" download="온뷰랩_회사소개서.pdf"><svg viewBox="0 0 24 24"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/></svg>회사소개서</a>
-  <a class="w" href="{TEL}" onclick="event.preventDefault();var p=document.getElementById('telPop');p.hidden=!p.hidden;"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>전화 상담</a>
-</nav>"""
+  <a class="w" href="{TEL}" data-telpop="toggle"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>전화 상담</a>
+</nav>
+<script src="/js/blog.js?v=1"></script>"""
 
 FOOTER = f"""<footer>
   <div class="wrap">
@@ -82,6 +83,16 @@ FOOTER = f"""<footer>
 {QBAR}"""
 
 
+# 보안 정책: 우리 사이트 파일(js/)에 있는 스크립트만 실행된다. 글에 스크립트가 섞여 들어와도 브라우저가 막는다.
+CSP = ("default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'none'; object-src 'none'; manifest-src 'self'; upgrade-insecure-requests")
+
+
+def ld_json(data: dict) -> str:
+    """JSON-LD 안의 < > & 를 바꿔서 글 제목 · 본문에 </script> 가 있어도 태그가 끊기지 않게 한다."""
+    s = json.dumps(data, ensure_ascii=False)
+    return s.replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
+
+
 def head(title: str, desc: str, prefix: str, og_type: str = "website", canonical: str = "") -> str:
     t, d = html.escape(title), html.escape(desc)
     can = f'\n<link rel="canonical" href="{canonical}">' if canonical else ""
@@ -89,6 +100,8 @@ def head(title: str, desc: str, prefix: str, og_type: str = "website", canonical
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="{CSP}">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{t}</title>
 <meta name="description" content="{d}">
@@ -191,13 +204,13 @@ def post_page(p: dict, site: dict) -> str:
           "publisher": {"@type": "Organization", "name": "온뷰랩 (ONLINE BEAUTY LAB)", "url": "https://obl-marketing.kr/"}}
     if canonical:
         ld["mainEntityOfPage"] = canonical
-    ld_tag = ('<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + "</script>\n")
+    ld_tag = ('<script type="application/ld+json">' + ld_json(ld) + "</script>\n")
     faq = faq_items(p["body"])
     if faq:                                      # "## Q. 질문" 소제목이 있으면 AI 가 읽는 FAQ 표시도 넣는다
         faq_ld = {"@context": "https://schema.org", "@type": "FAQPage",
                   "mainEntity": [{"@type": "Question", "name": q,
                                   "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}
-        ld_tag += '<script type="application/ld+json">' + json.dumps(faq_ld, ensure_ascii=False) + "</script>\n"
+        ld_tag += '<script type="application/ld+json">' + ld_json(faq_ld) + "</script>\n"
     page_title = p["title"] if p["title"].startswith("온뷰랩") else f"{p['title']} | 온뷰랩"
     page_head = head(page_title, p["summary"], "../", "article", canonical)
     page_head = page_head.replace("</head>", ld_tag + "</head>")
