@@ -296,8 +296,8 @@ void main(){
     });
   }
 
-  /* 상담 신청 → 대표 메일(onview.lab@gmail.com)로 보내기 (FormSubmit, 기존 홈페이지와 동일) */
-  const FORM_ENDPOINT='https://formsubmit.co/ajax/onview.lab@gmail.com';
+  /* 상담 신청 → 온뷰랩 서버에 저장. 내용은 rank.obl-marketing.kr/admin 에서 대표님만 본다 */
+  const FORM_ENDPOINT='https://rank.obl-marketing.kr/api/lead';
   $('#f').addEventListener('submit',e=>{e.preventDefault();const f=e.currentTarget,el=f.elements,ok=$('#ok'),btn=$('#fbtn');
     const say=(t,good)=>{ok.hidden=false;ok.style.color=good?'':'#C2410C';ok.textContent=t;};
     const name=el.name.value.trim(),phone=el.phone.value.replace(/[^0-9]/g,'');
@@ -308,9 +308,9 @@ void main(){
     btn.disabled=true;btn.textContent='보내는 중…';
     const v=n=>el[n]&&el[n].value?el[n].value.trim():'-';
     const data={'이름':name,'연락처':el.phone.value.trim(),'매장명':v('shop'),'업종':v('type'),'지역':v('area'),'문의 내용':v('message'),
-      '신청 위치':'상담 신청 칸','신청 페이지':location.href,_subject:'[온뷰랩 홈페이지] 상담 문의 들어왔습니다 - '+name,_template:'table',_captcha:'false'};
-    fetch(FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
-    .then(r=>r.json()).then(j=>{if(String(j.success)!=='true')throw new Error(j.message||'fail');say('신청이 접수되었습니다. 곧 연락드릴게요!',1);f.reset();})
+      '신청 페이지':location.origin+location.pathname};
+    fetch(FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kind:'상담 문의',fields:data})})
+    .then(r=>r.json()).then(j=>{if(!j.ok)throw new Error(j.error||'fail');say('신청이 접수되었습니다. 곧 연락드릴게요!',1);f.reset();})
     .catch(()=>say('전송하지 못했어요. 잠시 후 다시 시도하시거나 010-2802-0674로 전화 주세요.'))
     .finally(()=>{btn.disabled=false;btn.textContent='상담 신청하기';});
   });

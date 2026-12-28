@@ -1,6 +1,6 @@
-/* 공동구매 오픈 전 페이지. 신청은 홈페이지 상담 신청과 똑같이 FormSubmit 으로 onview.lab@gmail.com 에 보낸다. 전송이 안 되면 문자로 보내게 한다. */
+/* 공동구매 오픈 전 페이지. 신청은 온뷰랩 서버에 저장하고 rank.obl-marketing.kr/admin 에서 대표님만 본다. 전송이 안 되면 문자로 보내게 한다. */
 (function () {
-  var URL_ = 'https://formsubmit.co/ajax/onview.lab@gmail.com', TEL = '01028020674', OPEN = Date.parse('2027-02-10T00:00:00+09:00');
+  var URL_ = 'https://rank.obl-marketing.kr/api/lead', TEL = '01028020674', OPEN = Date.parse('2027-02-10T00:00:00+09:00');
   var R = document.documentElement, $ = function (i) { return document.getElementById(i); }, L = window.GLANG || {}, lang = '', busy = false;
   var tr = function (t) { if (!lang) return t; var m = t.match(/^오픈까지 (\d+)일 남았어요$/); return m ? L[lang]['오픈까지 #일 남았어요'].replace('#', m[1]) : (L[lang][t] || t); };
   /* 언어: 처음 한국어를 기억해 두고 글자만 바꾼다 */
@@ -32,8 +32,8 @@
   async function send(f, box, title, d, done) {
     if (busy) return; busy = true; var b = f.querySelector('button.pb1'), ok = true, c = new AbortController(), tm = setTimeout(function () { c.abort(); }, 20000); b.disabled = true;
     if (!val(f, 'website')) try {
-      var r = await fetch(URL_, { method: 'POST', signal: c.signal, headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(Object.assign({}, d, { '신청 페이지': location.href, _subject: title, _template: 'table', _captcha: 'false' })) });
-      if (String((await r.json()).success) !== 'true') throw 0;
+      var r = await fetch(URL_, { method: 'POST', signal: c.signal, headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ kind: /사전예약/.test(title) ? '손님 사전예약' : /입점/.test(title) ? '입점 신청' : '마케팅 문의', fields: d }) });
+      if (!(await r.json()).ok) throw 0;
     } catch (e) { ok = false; }
     clearTimeout(tm); busy = false; b.disabled = false; f.hidden = true; box.hidden = false; box.textContent = '';
     if (ok) { box.append(el('h3', '', done[0]), el('p', '', done[1])); f.reset(); }
