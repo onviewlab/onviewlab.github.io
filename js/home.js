@@ -320,6 +320,7 @@ void main(){
   const open=e=>{if(e)e.preventDefault();rk.hidden=false;document.documentElement.style.overflow='hidden';setTimeout(()=>document.getElementById('rk-kw').focus(),50);};
   const close=()=>{rk.hidden=true;document.documentElement.style.overflow='';};
   document.querySelectorAll('a[href="#rank"]').forEach(a=>a.addEventListener('click',open));
+  if(location.hash==='#rank')open();
   rk.querySelector('.rk-x').addEventListener('click',close);
   rk.addEventListener('click',e=>{if(e.target===rk)close();});
   addEventListener('keydown',e=>{if(e.key==='Escape'&&!rk.hidden)close();});
