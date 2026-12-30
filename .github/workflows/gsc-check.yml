@@ -1,0 +1,27 @@
+name: 구글 노출 체크
+
+on:
+  schedule:
+    - cron: "23 23 * * 0"      # 매주 월요일 아침 8시 23분 (한국 시각)
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - gsc_check.py
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - env:
+          GSC_SERVICE_ACCOUNT: ${{ secrets.GSC_SERVICE_ACCOUNT || secrets.YOUR_SECRET_NAME }}
+        run: |
+          pip install --quiet google-auth==2.63.7 requests==2.34.2
+          python gsc_check.py
