@@ -196,6 +196,41 @@ def nice_date(d: str) -> str:
     return f"{int(y)}. {int(m)}. {int(dd)}."
 
 
+CRUMB_CSS = """<style>
+.crumb+.article{padding-top:30px}.crumb{max-width:720px;margin:0 auto;padding:22px 20px 0;font-size:14.5px}.crumb ol{display:flex;gap:0;margin:0;padding:0;list-style:none;color:var(--ink-2);white-space:nowrap}.crumb li{flex:none}.crumb li:last-child{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}.crumb li+li::before{content:"";display:inline-block;width:6px;height:6px;margin:0 11px 2px 8px;border-top:1.5px solid currentColor;border-right:1.5px solid currentColor;transform:rotate(45deg)}.crumb a{display:inline-block;padding:4px 0;color:inherit;text-decoration:none}.crumb a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}.crumb [aria-current]{padding:4px 0;color:#fff;font-weight:600}
+</style>
+"""
+
+
+def crumb(trail: list[tuple[str, str]]) -> tuple[str, str]:
+    """이동 경로: (검색엔진이 읽는 표시, 화면에 보이는 줄). trail 은 (이름, 주소) 목록이고 마지막이 지금 페이지."""
+    ld = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": i + 1, "name": n, "item": "https://obl-marketing.kr" + u} for i, (n, u) in enumerate(trail)]}
+    lis = "".join(f'<li><a href="{u}">{html.escape(n)}</a></li>' for n, u in trail[:-1]) + f'<li aria-current="page">{html.escape(trail[-1][0])}</li>'
+    return '<script type="application/ld+json">' + ld_json(ld) + "</script>\n" + CRUMB_CSS, f'<nav class="crumb" aria-label="현재 위치"><ol>{lis}</ol></nav>\n'
+
+
+def post_trail(p: dict) -> list[tuple[str, str]]:
+    me = f"/blog/{p['slug']}.html"
+    if p["slug"] == "about-onviewlab":
+        return [("온뷰랩", "/"), ("마케팅", "/marketing/"), ("뷰티샵마케팅대행사", me)]
+    if p["category"] == "순위체크":
+        return [("온뷰랩", "/"), ("플레이스 순위조회·체크", "/place-rank/"), (p["title"], me)]
+    return [("온뷰랩", "/"), ("마케팅 글", "/blog/"), (p["title"], me)]
+
+
+def related(p: dict) -> str:
+    """제목에 맞는 대표 페이지로 가는 줄. 비슷한 글이 여러 개라 대표 페이지 하나로 모은다."""
+    t = p["title"].replace(" ", "")
+    if "후불" in t:
+        u, n = "/marketing/beauty/postpaid/", "후불제마케팅 진행 순서와 환불 기준"
+    elif "뷰티샵마케팅" in t:
+        u, n = "/marketing/beauty/", "뷰티샵마케팅, 업종별로 먼저 볼 것"
+    else:
+        return ""
+    return f'  <p style="margin-top:36px">함께 보기: <a href="{u}">{n}</a></p>\n'
+
+
 def post_page(p: dict, site: dict) -> str:
     domain = site.get("domain", "").rstrip("/")
     canonical = f"{domain}/blog/{p['slug']}.html" if domain else ""
@@ -215,18 +250,19 @@ def post_page(p: dict, site: dict) -> str:
         ld_tag += '<script type="application/ld+json">' + ld_json(faq_ld) + "</script>\n"
     page_title = p["title"] if p["title"].startswith("온뷰랩") else f"{p['title']} | 온뷰랩"
     page_head = head(page_title, p["summary"], "../", "article", canonical)
-    page_head = page_head.replace("</head>", ld_tag + "</head>")
+    crumb_head, crumb_nav = crumb(post_trail(p))
+    page_head = page_head.replace("</head>", ld_tag + crumb_head + "</head>")
     return page_head + header("../") + f"""
 
 <main>
-<article class="article">
+{crumb_nav}<article class="article">
   <span class="eyebrow">{html.escape(p['category'])}</span>
   <h1>{inline(p['title'])}</h1>
   <div class="meta">온뷰랩 · {nice_date(p['date'])}</div>
   <div style="height:16px"></div>
 {render_body(p['body'])}
 
-  <p style="margin-top:36px;display:flex;flex-wrap:wrap;gap:10px"><a class="btn btn-a" href="{CONSULT}">무료 상담 신청</a><a class="btn btn-kakao" href="{KAKAO}" target="_blank" rel="noopener">카카오톡으로 물어보기</a></p>
+{related(p)}  <p style="margin-top:36px;display:flex;flex-wrap:wrap;gap:10px"><a class="btn btn-a" href="{CONSULT}">무료 상담 신청</a><a class="btn btn-kakao" href="{KAKAO}" target="_blank" rel="noopener">카카오톡으로 물어보기</a></p>
   <p style="margin-top:28px"><a href="./">← 블로그 목록으로</a></p>
 </article>
 </main>
