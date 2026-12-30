@@ -323,7 +323,8 @@ def sitemap(posts: list[dict], site: dict) -> None:
     # 첫 화면은 글이 없어도 디자인을 고치면 바뀐다 → index.html 을 고친 날짜도 본다
     home_day = datetime.date.fromtimestamp((ROOT / "index.html").stat().st_mtime).isoformat()
     urls = [(f"{domain}/", max(latest, home_day)), (f"{domain}/blog/", latest)]
-    urls.append((f"{domain}/place-rank/", "2026-12-16"))   # 플레이스 순위조회 안내 페이지 (직접 고치는 파일: place-rank/index.html)
+    urls.append((f"{domain}/marketing/", "2026-12-30"))   # 마케팅 카테고리 (직접 고치는 파일: marketing/index.html)
+    urls.append((f"{domain}/place-rank/", "2026-12-30"))   # 플레이스 순위조회 안내 페이지 (직접 고치는 파일: place-rank/index.html)
     urls += [(f"{domain}/gonggu/", "2026-12-28"), (f"{domain}/gonggu/marketing/", "2026-12-28")]   # 공동구매 오픈 전 페이지, 마케팅 문의 (직접 고치는 폴더: gonggu)
     urls += [(f"{domain}/blog/{p['slug']}.html", p["date"]) for p in posts]
     items = "\n".join(f"  <url><loc>{u}</loc>" + (f"<lastmod>{d}</lastmod>" if d else "") + "</url>" for u, d in urls)

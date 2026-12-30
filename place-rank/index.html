@@ -20,7 +20,8 @@
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="stylesheet" href="../style.css">
 <style>
-.pr-hero{padding:72px 0 80px}.pr-hero .wrap{max-width:960px;display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center}
+.crumb{max-width:960px;margin:0 auto;padding:22px 20px 0;font-size:14.5px}.crumb ol{display:flex;flex-wrap:wrap;gap:4px 0;margin:0;padding:0;list-style:none;color:var(--ink-2)}.crumb li+li::before{content:"";display:inline-block;width:6px;height:6px;margin:0 11px 2px 8px;border-top:1.5px solid currentColor;border-right:1.5px solid currentColor;transform:rotate(45deg)}.crumb a{display:inline-block;padding:4px 0;text-decoration:none}.crumb a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}.crumb [aria-current]{padding:4px 0;color:#fff;font-weight:600}
+.pr-hero{padding:48px 0 80px}.pr-hero .wrap{max-width:960px;display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center}
 .pr-hero h1{font-size:clamp(29px,3.4vw,40px);line-height:1.25;letter-spacing:-.035em;margin:0 0 18px;font-weight:800}
 .pr-hero .lead{margin:0 0 24px;color:var(--ink-2);font-size:18px}
 .pr-facts{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:0 28px;margin:0}
@@ -41,11 +42,11 @@
 .pr-blog .post-card h3{color:#fff;margin-top:0}.pr-blog .post-card p{margin:0}.pr-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.pr-fine{font-size:13.5px;margin-top:40px!important}
 .pr-body h3{font-size:20px;letter-spacing:-.02em;margin:34px 0 8px;color:#fff}.pr-ex{margin:18px 0 0}.pr-ex img{display:block;width:100%;height:auto;border-radius:16px;border:1px solid rgba(255,255,255,.14)}.pr-ex figcaption{margin-top:10px;font-size:13.5px;color:var(--ink-2)}
 @media(max-width:760px){.qbar{display:none}}
-@media(max-width:860px){.pr-hero{padding:40px 0 64px}.pr-hero .wrap{grid-template-columns:minmax(0,1fr);gap:32px}.pr-form{padding:20px}.pr-facts{gap:0 22px}}
+@media(max-width:860px){.pr-hero{padding:28px 0 64px}.pr-hero .wrap{grid-template-columns:minmax(0,1fr);gap:32px}.pr-form{padding:20px}.pr-facts{gap:0 22px}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "온뷰랩 매일 순위체크", "alternateName": ["네이버 플레이스 순위조회", "플레이스 순위체크"], "url": "https://obl-marketing.kr/place-rank/", "description": "네이버 플레이스 순위조회를 무료로 해보세요. 키워드와 플레이스 주소만 넣으면 광고를 뺀 모바일 순위를 300위까지 찾아드리고, 월 검색량과 함께 매일 아침 8시 순위를 기록해 드립니다.", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "inLanguage": "ko", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "provider": {"@type": "Organization", "name": "온뷰랩", "url": "https://obl-marketing.kr/"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "정말 무료인가요?", "acceptedAnswer": {"@type": "Answer", "text": "네, 순위조회와 월 검색량 확인 모두 무료입니다. 카카오로 가입하시면 바로 쓰실 수 있고, 카드 정보는 받지 않습니다."}}, {"@type": "Question", "name": "매장은 몇 곳까지 등록할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "한 분당 5곳까지 등록하실 수 있습니다. 등록한 매장은 매일 아침 8시에 순위가 자동으로 기록됩니다."}}, {"@type": "Question", "name": "제가 직접 검색한 순위와 조금 다른데요?", "acceptedAnswer": {"@type": "Answer", "text": "네이버 검색 결과는 검색하는 위치나 기기, 시간에 따라 달라질 수 있습니다. 온뷰랩은 모바일 기준으로, 광고로 올라온 매장을 빼고 순서를 셉니다. 직접 세어보실 때도 '광고' 표시가 붙은 매장은 빼고 비교해 보세요."}}, {"@type": "Question", "name": "300위 안에 없다고 나오면 어떻게 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "키워드가 매장 지역이나 업종과 맞는지 먼저 확인해 보세요. '미용실'보다는 '안산미용실'처럼 지역명을 붙인 키워드로 다시 조회해 보시는 것이 좋습니다."}}, {"@type": "Question", "name": "뷰티샵이 아니어도 쓸 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "네, 네이버 플레이스에 등록된 매장이라면 음식점, 카페, 학원 등 업종에 상관없이 조회하실 수 있습니다."}}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "온뷰랩", "item": "https://obl-marketing.kr/"}, {"@type": "ListItem", "position": 2, "name": "플레이스 순위조회", "item": "https://obl-marketing.kr/place-rank/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "온뷰랩", "item": "https://obl-marketing.kr/"}, {"@type": "ListItem", "position": 2, "name": "마케팅", "item": "https://obl-marketing.kr/marketing/"}, {"@type": "ListItem", "position": 3, "name": "플레이스 순위조회", "item": "https://obl-marketing.kr/place-rank/"}]}</script>
 </head>
 <body>
 <header class="top">
@@ -62,6 +63,7 @@
   </div>
 </header>
 <main>
+<nav class="crumb" aria-label="현재 위치"><ol><li><a href="/">온뷰랩</a></li><li><a href="/marketing/">마케팅</a></li><li aria-current="page">플레이스 순위조회</li></ol></nav>
 <section class="pr-hero">
   <div class="wrap">
     <div>
