@@ -2,6 +2,7 @@
 
 - 기본: 이번 실행에서 sitemap.xml 에 새로 생긴 주소만 제출
 - INDEXNOW_ALL=1 이면 sitemap.xml 의 모든 주소를 제출
+- 이 파일을 고쳐서 올리면 모든 주소를 다시 제출한다 (2026-12-30: 마케팅, 뷰티샵마케팅, 후불제마케팅 페이지 추가)
 """
 import json
 import os
