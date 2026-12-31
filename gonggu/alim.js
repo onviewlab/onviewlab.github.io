@@ -1,0 +1,18 @@
+/* 대표님이 폰에서 알림이 뜨는지 확인하는 화면. 오픈하면 지운다. */
+(function () {
+  var A = 'https://rank.obl-marketing.kr/gg/', $ = function (i) { return document.getElementById(i); }, say = function (t) { $('m').textContent = t; };
+  var api = async function (p, d) { var r = await fetch(A + p, d ? { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) } : { credentials: 'include' }), j = await r.json(); if (!j.ok) throw new Error(j.error || '연결되지 않았습니다'); return j; };
+  var show = function (n, t) { [1, 2, 3, 4].forEach(function (i) { $('s' + i).hidden = i !== n; }); say(t); }, run = function (b, f) { $(b).onclick = async function () { this.disabled = true; try { await f(); } catch (e) { say(e.message); } this.disabled = false; }; };
+  var ios = /iPhone|iPad/.test(navigator.userAgent), key = function (k) { return Uint8Array.from(atob(k.replace(/-/g, '+').replace(/_/g, '/')), function (c) { return c.charCodeAt(0); }); };
+  async function go() {
+    if (ios && !navigator.standalone) return show(0, '아이폰은 먼저 사파리 아래쪽 공유 버튼을 누르고 [홈 화면에 추가]를 눌러 주세요. 홈 화면에 생긴 [알림 시험]을 열면 이어집니다.');
+    if (!('serviceWorker' in navigator) || !('PushManager' in window)) return show(0, '이 브라우저에서는 알림을 사용할 수 없습니다. 크롬이나 삼성 인터넷에서 열어 주세요.');
+    var m = await api('me'); if (!m.login) return show(1, '1. 카카오로 로그인해 주세요.'); if (!m.agreed) return show(2, '2. 약관에 동의해 주세요.');
+    var r = await navigator.serviceWorker.getRegistration('/gonggu/'), s = r && await r.pushManager.getSubscription(); if (!s) return show(3, '3. 알림을 켜고, 창이 뜨면 [허용]을 눌러 주세요.');
+    await api('push', { ep: s.endpoint, on: true }); show(4, '4. 준비가 끝났습니다.');
+  }
+  run('b2', async function () { var o = {}; ['age', 'tos', 'pri'].forEach(function (k) { o[k] = document.querySelector('[name=' + k + ']').checked; }); await api('agree', o); await go(); });
+  run('b3', async function () { if (await Notification.requestPermission() !== 'granted') throw new Error('알림이 차단되어 있습니다. 브라우저 설정에서 이 사이트의 알림을 허용해 주세요.'); await navigator.serviceWorker.register('sw.js'); var r = await navigator.serviceWorker.ready; await r.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key((await api('push/key')).key) }); await go(); });
+  run('b4', async function () { await api('push/test', {}); say('보냈습니다. 화면을 끄고 잠시 기다려 주세요.'); });
+  go().catch(function (e) { say(e.message); });
+})();

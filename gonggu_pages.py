@@ -118,7 +118,7 @@ def page(p):
 {og}
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="../img/bmd-icon.svg" type="image/svg+xml"><link rel="icon" href="../img/bmd-192.png" sizes="192x192" type="image/png"><link rel="apple-touch-icon" href="../img/bmd-180.png">
-<link rel="stylesheet" href="../gonggu.css?v=4">
+<link rel="stylesheet" href="../gonggu.css?v=5">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head>
 <body class="gd">
