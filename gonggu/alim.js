@@ -11,7 +11,7 @@
     if (!('serviceWorker' in navigator) || !('PushManager' in window)) return show(0, '이 브라우저에서는 알림을 사용할 수 없습니다. 크롬이나 삼성 인터넷에서 열어 주세요.');
     var m = await api('me'); if (!m.login) return show(1, '1. 카카오로 로그인해 주세요.'); if (!m.agreed) return show(2, '2. 약관에 동의해 주세요.');
     var r = await navigator.serviceWorker.getRegistration('/gonggu/'), s = r && await r.pushManager.getSubscription(); if (!s) return show(3, '3. 알림을 켜고, 창이 뜨면 [허용]을 눌러 주세요.');
-    await api('push', { ep: s.endpoint, on: true }); show(4, '4. 준비가 끝났습니다.');
+    try { await api('push', { ep: s.endpoint, on: true }); } catch (e) { throw new Error(e.message + ' (' + new URL(s.endpoint).hostname + ')'); } show(4, '4. 준비가 끝났습니다.');
   }
   run('b2', async function () { var o = {}; ['age', 'tos', 'pri'].forEach(function (k) { o[k] = document.querySelector('[name=' + k + ']').checked; }); await api('agree', o); await go(); });
   run('b5', async function () { await api('admin/claim', { code: location.hash.slice(7) }); history.replaceState(null, '', location.pathname); await go(); say('관리자로 등록했습니다. ' + $('m').textContent); });
