@@ -16,6 +16,8 @@
   run('b2', async function () { var o = {}; ['age', 'tos', 'pri'].forEach(function (k) { o[k] = document.querySelector('[name=' + k + ']').checked; }); await api('agree', o); await go(); });
   run('b5', async function () { await api('admin/claim', { code: location.hash.slice(7) }); history.replaceState(null, '', location.pathname); await go(); say('관리자로 등록했습니다. ' + $('m').textContent); });
   run('b3', async function () { if (await Notification.requestPermission() !== 'granted') throw new Error('알림이 차단되어 있습니다. 브라우저 설정에서 이 사이트의 알림을 허용해 주세요.'); await navigator.serviceWorker.register('sw.js'); var r = await navigator.serviceWorker.ready; await r.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key((await api('push/key')).key) }); await go(); });
-  run('b4', async function () { await api('push/test', {}); say('보냈습니다. 화면을 끄고 잠시 기다려 주세요.'); });
+  run('b4', async function () { await api('push/test', {}); say('보냈습니다. 화면을 끄고 잠시 기다려 주세요.');
+    var r = await navigator.serviceWorker.getRegistration('/gonggu/'), t0 = Date.now(), n0 = (await r.getNotifications()).map(function (x) { return x.tag; });
+    var iv = setInterval(async function () { var L = (await r.getNotifications()).filter(function (x) { return n0.indexOf(x.tag) < 0; }); if (L[0]) { clearInterval(iv); say('알림이 도착했습니다: ' + L[0].title + ' / ' + L[0].body); } else if (Date.now() - t0 > 60000) { clearInterval(iv); say('1분 동안 새 알림이 없었습니다. 남아 있는 알림 ' + n0.length + '개'); } }, 1000); });
   go().catch(function (e) { say(e.message); });
 })();
