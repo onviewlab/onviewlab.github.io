@@ -349,9 +349,15 @@ def llms_txt(posts: list[dict], site: dict) -> None:
            "- 네이버 블로그: https://blog.naver.com/twmsgyu", "",
            "## 뷰매담 (온뷰랩이 운영하는 뷰티샵 할인 플랫폼)", "",
            f"- [뷰매담]({base}/gonggu/): 미용실, 네일, 속눈썹, 에스테틱, 왁싱, 메이크업, 두피케어, 퍼스널컬러 시술을 정가보다 5~20% 할인된 가격에 예약하는 플랫폼. 2027년 2월 10일 오픈.",
-           "- 원장님용 뷰티샵 고객관리 프로그램: 시간대별 예약, 고객별 방문 이력과 메모, 매장 전용 예약 링크. 매장 등록은 무료.", "", "## 블로그 글", ""]
+           "- 원장님용 뷰티샵 고객관리 프로그램: 시간대별 예약, 고객별 방문 이력과 메모, 매장 전용 예약 링크. 매장 등록은 무료."]
+    out += [f"- [{t}]({base}/gonggu/{x}/)" for x, t in GONGGU.items()] + ["", "## 블로그 글", ""]
     out += [f"- [{p['title']}]({base}/blog/{p['slug']}.html): {p['summary']}" for p in posts]
     (ROOT / "llms.txt").write_text("\n".join(out) + "\n", encoding="utf-8")
+
+
+GONGGU = {"hair": "미용실 할인 예약, 가격 확인 방법", "nail": "네일샵 할인 예약, 젤네일과 네일아트 고르는 방법", "eyelash": "속눈썹펌과 속눈썹연장의 차이와 유지 기간",
+          "esthetic": "에스테틱, 피부관리실 처음 가기 전 확인 사항", "waxing": "왁싱, 브라질리언왁싱 준비와 관리", "makeup": "하객, 촬영, 면접 메이크업샵 예약",
+          "head-spa": "헤드스파, 두피스케일링, 두피케어의 차이", "personal-color": "퍼스널컬러진단 준비와 매장 고르기", "crm": "뷰티샵고객관리프로그램 (미용실, 네일샵 예약과 고객 관리)"}
 
 
 def sitemap(posts: list[dict], site: dict) -> None:
@@ -365,6 +371,7 @@ def sitemap(posts: list[dict], site: dict) -> None:
     urls += [(f"{domain}/marketing/{x}", "2026-12-30") for x in ("", "beauty/", "beauty/postpaid/")]   # 마케팅, 뷰티샵마케팅, 후불제마케팅 (직접 고치는 폴더: marketing)
     urls.append((f"{domain}/place-rank/", "2026-12-30"))   # 플레이스 순위조회 안내 페이지 (직접 고치는 파일: place-rank/index.html)
     urls += [(f"{domain}/gonggu/", "2026-12-31"), (f"{domain}/gonggu/marketing/", "2026-12-28")]   # 공동구매 오픈 전 페이지, 마케팅 문의 (직접 고치는 폴더: gonggu)
+    urls += [(f"{domain}/gonggu/{x}/", "2026-12-31") for x in GONGGU]   # 뷰매담 업종별 안내 (고치는 파일: gonggu_pages.py)
     urls += [(f"{domain}/blog/{p['slug']}.html", p["date"]) for p in posts]
     items = "\n".join(f"  <url><loc>{u}</loc>" + (f"<lastmod>{d}</lastmod>" if d else "") + "</url>" for u, d in urls)
     (ROOT / "sitemap.xml").write_text(
