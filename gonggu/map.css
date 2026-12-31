@@ -1,0 +1,2 @@
+html,body,#m{height:100%;margin:0}body{font:14px/1.5 "Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:#17141f}#t{position:fixed;inset:0;z-index:9;display:flex;align-items:center;justify-content:center;margin:0;padding:20px;background:#f4f3f6;text-align:center}#t:empty{display:none}
+.pn{padding:7px 12px;background:#17141f;color:#fff;font-weight:700;white-space:nowrap;transform:translateY(-46px)}.pn i{position:absolute;left:50%;bottom:-6px;width:12px;height:12px;margin-left:-6px;background:#17141f;transform:rotate(45deg)}
