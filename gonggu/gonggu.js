@@ -1,4 +1,4 @@
-/* 공동구매 오픈 전 페이지. 신청은 온뷰랩 서버에 저장하고 rank.obl-marketing.kr/admin 에서 대표님만 본다. 전송이 안 되면 문자로 보내게 한다. */
+/* 뷰매담 오픈 전 페이지. 신청은 온뷰랩 서버에 저장하고 rank.obl-marketing.kr/admin 에서 대표님만 본다. 전송이 안 되면 문자로 보내게 한다. */
 (function () {
   var URL_ = 'https://rank.obl-marketing.kr/api/lead', TEL = '01028020674', OPEN = Date.parse('2027-02-10T00:00:00+09:00');
   var R = document.documentElement, $ = function (i) { return document.getElementById(i); }, L = window.GLANG || {}, lang = '', busy = false;
@@ -14,7 +14,7 @@
     $('pcd').hidden = $('puntil').hidden = !s;
     for (var i = 0; i < 4; i++) { D[i].firstChild.textContent = i ? ('0' + N[i]).slice(-2) : N[0]; D[i].lastChild.textContent = U[i]; }
   }
-  function day() { var d = $('pday'); if (d) d.textContent = OPEN > Date.now() ? '2월 10일에 문을 열어요' : '문 열 준비를 마무리하고 있어요'; }
+  function day() { var d = $('pday'); if (d) d.textContent = OPEN > Date.now() ? '2월 10일 오픈 예정' : '오픈 준비 중입니다'; }
   tick(); setInterval(function () { if (!document.hidden) tick(); }, 1000);
   day(); collect(document.body);
   if ($('plg')) { var set = function (v) { lang = L[v] ? v : ''; R.lang = { en: 'en', zh: 'zh-CN', ja: 'ja' }[lang] || 'ko'; $('plg').value = lang; paint(); tick(); }; $('plg').onchange = function () { set(this.value); try { localStorage.setItem('gonggu-lang', this.value); } catch (e) {} }; try { set(localStorage.getItem('gonggu-lang') || ''); } catch (e) {} }
@@ -51,18 +51,18 @@
     }
     var re = el('button', 'plk', '다시 쓰기'); re.type = 'button'; re.onclick = function () { box.hidden = true; f.hidden = false; }; box.append(re); collect(box); paint(); box.tabIndex = -1; box.focus();
   }
-  var OKM = '개인정보 수집과 이용에 동의해 주세요', tel = function (f) { return val(f, 'p').replace(/\D/g, ''); }, on = function (i, g) { if ($(i)) $(i).onsubmit = function (e) { e.preventDefault(); g(this); }; };
+  var OKM = '개인정보 수집 및 이용에 동의해 주세요', tel = function (f) { return val(f, 'p').replace(/\D/g, ''); }, on = function (i, g) { if ($(i)) $(i).onsubmit = function (e) { e.preventDefault(); g(this); }; };
   on('pf-c', function (f) {
     var p = tel(f), E = []; if (!/^01[016789]\d{7,8}$/.test(p)) E.push([f.elements.p, '휴대폰 번호를 다시 확인해 주세요']); if (!f.elements.ok.checked) E.push([f.elements.ok, OKM]); if (bad(f, E)) return;
-    send(f, $('pd-c'), '[온뷰랩 공동구매] 손님 사전예약', { '휴대폰': p, '관심 시술': '-', '동네': '-', '개인정보 동의': '예', '할인 소식(광고) 받기': f.elements.ad.checked ? '예' : '아니요', '언어': R.lang }, ['사전예약을 받았어요', '2월 10일에 문을 열면 문자로 알려 드릴게요.']);
+    send(f, $('pd-c'), '[뷰매담] 손님 사전예약', { '휴대폰': p, '관심 시술': '-', '동네': '-', '개인정보 동의': '예', '할인 소식(광고) 받기': f.elements.ad.checked ? '예' : '아니요', '언어': R.lang }, ['사전예약이 접수되었습니다', '2월 10일 오픈 시 문자로 안내해 드리겠습니다.']);
   });
   on('pf-s', function (f) {
     var p = tel(f), k = val(f, 'k'), E = []; if (!val(f, 'n')) E.push([f.elements.n, '매장 이름을 적어 주세요']); if (!/^0\d{8,10}$/.test(p)) E.push([f.elements.p, '연락처를 다시 확인해 주세요']);
-    if (!k) E.push([f.elements.k, '업종을 하나 이상 골라 주세요']); if (!f.elements.ok.checked) E.push([f.elements.ok, OKM]); if (bad(f, E)) return;
-    send(f, $('pd-s'), '[온뷰랩 공동구매] 입점 신청 - ' + val(f, 'n'), { '매장': val(f, 'n'), '성함': '-', '연락처': p, '업종': k, '주소': '-', '메뉴': '-', '개인정보 동의': '예' }, ['입점 신청을 받았어요', '확인한 뒤 적어 주신 번호로 연락드릴게요.']);
+    if (!k) E.push([f.elements.k, '업종을 선택해 주세요']); if (!f.elements.ok.checked) E.push([f.elements.ok, OKM]); if (bad(f, E)) return;
+    send(f, $('pd-s'), '[뷰매담] 입점 신청 - ' + val(f, 'n'), { '매장': val(f, 'n'), '성함': '-', '연락처': p, '업종': k, '주소': '-', '메뉴': '-', '개인정보 동의': '예' }, ['입점 신청이 접수되었습니다', '확인 후 기재하신 번호로 연락드리겠습니다.']);
   });
   on('pf-m', function (f) {
     var p = tel(f), E = []; if (!val(f, 'w')) E.push([f.elements.w, '성함을 적어 주세요']); if (!/^0\d{8,10}$/.test(p)) E.push([f.elements.p, '연락처를 다시 확인해 주세요']); if (!f.elements.ok.checked) E.push([f.elements.ok, OKM]); if (bad(f, E)) return;
-    send(f, $('pd-m'), '[온뷰랩] 마케팅 문의 - ' + (val(f, 'n') || val(f, 'w')), { '성함': val(f, 'w'), '연락처': p, '매장': val(f, 'n') || '-', '업종': val(f, 't') || '-', '지역': val(f, 'a') || '-', '궁금한 마케팅': picks(f), '문의 내용': val(f, 'm') || '-', '개인정보 동의': '예' }, ['문의를 받았어요', '확인한 뒤 적어 주신 번호로 연락드릴게요.']);
+    send(f, $('pd-m'), '[온뷰랩] 마케팅 문의 - ' + (val(f, 'n') || val(f, 'w')), { '성함': val(f, 'w'), '연락처': p, '매장': val(f, 'n') || '-', '업종': val(f, 't') || '-', '지역': val(f, 'a') || '-', '궁금한 마케팅': picks(f), '문의 내용': val(f, 'm') || '-', '개인정보 동의': '예' }, ['문의를 받았어요', '확인 후 기재하신 번호로 연락드리겠습니다.']);
   });
 })();
