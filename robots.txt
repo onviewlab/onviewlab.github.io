@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /gg/
+Disallow: /kmap.html
+
+Sitemap: https://beaumaedam.com/sitemap.xml
