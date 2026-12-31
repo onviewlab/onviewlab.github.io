@@ -7,7 +7,7 @@ import json
 import os
 
 SITE = "https://obl-marketing.kr/"
-PAGES = ["", "marketing/", "marketing/beauty/", "marketing/beauty/postpaid/", "place-rank/", "gonggu/", "blog/"]
+PAGES = ["", "marketing/", "marketing/beauty/", "marketing/beauty/postpaid/", "place-rank/", "blog/"]
 
 
 def main():

@@ -348,9 +348,9 @@ def llms_txt(posts: list[dict], site: dict) -> None:
            "- 전화: 010-2802-0674", "- 이메일: onview.lab@gmail.com", "- 대표자: 김민규 (경기 안산)",
            "- 네이버 블로그: https://blog.naver.com/twmsgyu", "",
            "## 뷰매담 (온뷰랩이 운영하는 뷰티샵 할인 플랫폼)", "",
-           f"- [뷰매담]({base}/gonggu/): 미용실, 네일, 속눈썹, 에스테틱, 왁싱, 메이크업, 두피케어, 퍼스널컬러 시술을 정가보다 5~20% 할인된 가격에 예약하는 플랫폼. 2027년 2월 10일 오픈.",
+           f"- [뷰매담](https://beaumaedam.com/): 미용실, 네일, 속눈썹, 에스테틱, 왁싱, 메이크업, 두피케어, 퍼스널컬러 시술을 정가보다 5~20% 할인된 가격에 예약하는 플랫폼. 2027년 2월 10일 오픈.",
            "- 원장님용 뷰티샵 고객관리 프로그램: 시간대별 예약, 고객별 방문 이력과 메모, 매장 전용 예약 링크. 매장 등록은 무료."]
-    out += [f"- [{t}]({base}/gonggu/{x}/)" for x, t in GONGGU.items()] + ["", "## 블로그 글", ""]
+    out += [f"- [{t}](https://beaumaedam.com/{x}/)" for x, t in GONGGU.items()] + ["", "## 블로그 글", ""]
     out += [f"- [{p['title']}]({base}/blog/{p['slug']}.html): {p['summary']}" for p in posts]
     (ROOT / "llms.txt").write_text("\n".join(out) + "\n", encoding="utf-8")
 
@@ -370,8 +370,7 @@ def sitemap(posts: list[dict], site: dict) -> None:
     urls = [(f"{domain}/", max(latest, home_day)), (f"{domain}/blog/", latest)]
     urls += [(f"{domain}/marketing/{x}", "2026-12-30") for x in ("", "beauty/", "beauty/postpaid/")]   # 마케팅, 뷰티샵마케팅, 후불제마케팅 (직접 고치는 폴더: marketing)
     urls.append((f"{domain}/place-rank/", "2026-12-30"))   # 플레이스 순위조회 안내 페이지 (직접 고치는 파일: place-rank/index.html)
-    urls += [(f"{domain}/gonggu/", "2026-12-31"), (f"{domain}/gonggu/marketing/", "2026-12-28")]   # 공동구매 오픈 전 페이지, 마케팅 문의 (직접 고치는 폴더: gonggu)
-    urls += [(f"{domain}/gonggu/{x}/", "2026-12-31") for x in GONGGU]   # 뷰매담 업종별 안내 (고치는 파일: gonggu_pages.py)
+    urls += [(f"{domain}/gonggu/marketing/", "2026-12-28")]   # 공동구매 오픈 전 페이지, 마케팅 문의 (직접 고치는 폴더: gonggu)
     urls += [(f"{domain}/blog/{p['slug']}.html", p["date"]) for p in posts]
     items = "\n".join(f"  <url><loc>{u}</loc>" + (f"<lastmod>{d}</lastmod>" if d else "") + "</url>" for u, d in urls)
     (ROOT / "sitemap.xml").write_text(

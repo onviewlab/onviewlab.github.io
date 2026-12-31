@@ -1,6 +1,7 @@
 """뷰매담 업종별 안내 페이지(gonggu/<이름>/index.html)를 만든다.   python gonggu_pages.py
 글은 아래 P 를 고치면 된다. 검색량은 2026-12-31 네이버 검색광고 기준 월간 PC+모바일."""
 import html, json, pathlib
+raise SystemExit("뷰매담은 beaumaedam 브랜치로 옮겼습니다")
 ROOT = pathlib.Path(__file__).parent; D = "https://obl-marketing.kr"
 e = lambda s: html.escape(s, quote=False)
 SRC_LASH = ("식품의약품안전처, 속눈썹펌제 사용 전 주의사항 (2024. 10.)", "https://mfds.go.kr/webzine/202410/sub03.html")
