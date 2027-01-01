@@ -5,7 +5,7 @@
   var mi = /[?&]m=1(&|$)/.test(location.search), due = function () { return Date.now() > AT - 864e5; }, done = false;
   function pre() {
     if (done) return; done = true; H.style.visibility = '';
-    var put = function () { ['lang.js?v=8', 'gonggu.js?v=5'].forEach(function (u) { var s = D.createElement('script'); s.src = u; s.async = false; D.body.appendChild(s); }); };
+    var put = function () { ['lang.js?v=9', 'gonggu.js?v=5'].forEach(function (u) { var s = D.createElement('script'); s.src = u; s.async = false; D.body.appendChild(s); }); };
     D.readyState === 'loading' ? D.addEventListener('DOMContentLoaded', put) : put();
     if (ON) wait();
   }

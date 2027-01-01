@@ -62,3 +62,5 @@ html[lang=en] body,html[lang=zh-CN] body{word-break:normal}html[lang=zh-CN] body
 
 /* 2027-01-01 이메일 안내와 사장님 매장 등록 */
 .prq{margin:0 0 18px;padding:12px 14px;background:#f4f1fc;font-size:14.5px;line-height:1.6}.phl{display:block;margin-top:6px;font-size:13.5px;color:#5a5564}.prg{width:100%;margin:18px 0 8px}.prd summary{min-height:44px;display:flex;align-items:center;cursor:pointer;text-decoration:underline;text-underline-offset:3px}.prd form{margin-top:14px}
+.pcm{padding:28px 32px}.pcm h2{margin-bottom:0}
+@media(max-width:760px){.pcm{padding:22px 20px;gap:10px}}
