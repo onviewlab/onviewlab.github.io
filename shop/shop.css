@@ -1,0 +1,17 @@
+/* 오픈 전 매장 등록 화면 */
+.phd .pin>a{margin-right:auto}.smn,.sdoc{max-width:760px;padding-top:36px;padding-bottom:64px}.smn h1,.sdoc h1{font-size:28px;font-weight:800;letter-spacing:-.03em;margin:0 0 12px}
+.sdoc h2{font-size:18px;margin:30px 0 8px}.sdoc p{line-height:1.7;color:#3d3847;margin-bottom:8px}
+.smn [hidden]{display:none!important}.ld{color:#4c4756;line-height:1.65;margin-bottom:8px}.sm{font-size:13.5px;color:#5a5564;line-height:1.6}
+.kko{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;margin:22px 0 10px;background:#fee500;color:#191600;font-size:16px;font-weight:700}
+.sbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid var(--ln)}.sbar b{margin-left:auto}.sbar .bad{color:#b3183a}
+.lk{min-height:44px;padding:0;border:0;background:none;text-decoration:underline;text-underline-offset:3px}
+.sst{margin:20px 0 8px;padding:20px;background:#f4f1fc}.sst h2{font-size:18px;margin-bottom:6px}.sst p{line-height:1.6}.sst ul{margin:10px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px 16px}.sst li a{text-decoration:underline;text-underline-offset:3px;display:inline-block;padding:6px 0}.sst .pb1{width:100%;margin-top:14px}
+.ssc{padding:32px 0 8px;border-bottom:1px solid var(--ln);scroll-margin-top:64px}.ssc h2{font-size:19px;margin-bottom:8px}.ssc>.sm{margin-bottom:14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.xb{min-height:46px;padding:0 18px;border:1px solid #17141f;background:#fff;font-weight:650;margin:4px 0 18px}
+.pcs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px}.pcs figure{margin:0}.pcs img{width:100%;aspect-ratio:4/3;object-fit:cover}.pcs figcaption{display:flex;justify-content:space-between;font-size:13.5px}
+.up{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:110px;border:1px dashed #8a8594;text-align:center;cursor:pointer;padding:10px}.up input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}.up:focus-within{outline:2px solid var(--pu);outline-offset:2px}.up img{max-height:120px;margin-bottom:8px}.up span{font-size:13.5px;color:#5a5564}
+.hr{display:grid;grid-template-columns:28px 1fr 16px 1fr 70px;gap:8px;align-items:center;padding:5px 0}.hr select,.mn input,.mn select{width:100%;min-height:46px;padding:8px 10px;border:1px solid #b8b4c0;background:#fff;border-radius:0;font-size:16px}.hr label{display:flex;gap:6px;align-items:center;min-height:44px}.hr input{width:19px;height:19px;accent-color:var(--pu)}.hr .off{grid-column:2/5;color:#5a5564}
+.mn{display:grid;grid-template-columns:minmax(0,1fr) 116px 92px 44px;gap:8px;margin-bottom:10px}.mn button{border:0;background:none;text-decoration:underline;padding:0}
+.dsr{padding:16px 0;border-top:1px solid var(--ln)}.mse{color:#b3183a;font-size:14px;margin:0 0 12px}.mse:empty{display:none}
+#ts{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);max-width:90vw;padding:13px 20px;background:#17141f;color:#fff;opacity:0;pointer-events:none;transition:opacity .2s;z-index:40}#ts.on{opacity:1}
+@media(max-width:560px){.pcs{grid-template-columns:1fr 1fr}.two{grid-template-columns:minmax(0,1fr)}.mn{grid-template-columns:minmax(0,1fr) 88px 44px;padding-bottom:10px;border-bottom:1px solid var(--ln)}.mn>:first-child{grid-column:1/-1}.hr{grid-template-columns:22px 1fr 10px 1fr 62px;gap:5px}.hr select{padding:6px 4px}}

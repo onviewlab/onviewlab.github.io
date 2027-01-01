@@ -1,6 +1,9 @@
 /* 뷰매담 오픈 전 페이지. 신청은 온뷰랩 서버에 저장하고 rank.obl-marketing.kr/admin 에서 대표님만 본다. 전송이 안 되면 문자로 보내게 한다. */
 (function () {
   var URL_ = '/api/lead', TEL = '01028020674', OPEN = Date.parse('2027-02-10T00:00:00+09:00');
+  /* 사장님 화면과 관리자 화면은 로그인이 있는 매장 등록 화면에서 시작한다 */
+  if (/^#myshop-fail$/.test(location.hash)) return location.replace('/shop/#fail');
+  if (/^#(myshop|admin)$/.test(location.hash)) return location.replace('/shop/');
   var R = document.documentElement, $ = function (i) { return document.getElementById(i); }, L = window.GLANG || {}, lang = '', busy = false;
   var tr = function (t) { if (!lang) return t; var m = t.match(/^오픈까지 (\d+)일 남았어요$/); return m ? L[lang]['오픈까지 #일 남았어요'].replace('#', m[1]) : (L[lang][t] || t); };
   /* 언어: 처음 한국어를 기억해 두고 글자만 바꾼다 */
@@ -53,8 +56,8 @@
   }
   var OKM = '개인정보 수집 및 이용에 동의해 주세요', tel = function (f) { return val(f, 'p').replace(/\D/g, ''); }, on = function (i, g) { if ($(i)) $(i).onsubmit = function (e) { e.preventDefault(); g(this); }; };
   on('pf-c', function (f) {
-    var p = tel(f), E = []; if (!/^01[016789]\d{7,8}$/.test(p)) E.push([f.elements.p, '휴대폰 번호를 다시 확인해 주세요']); if (!f.elements.ok.checked) E.push([f.elements.ok, OKM]); if (bad(f, E)) return;
-    send(f, $('pd-c'), '[뷰매담] 손님 사전예약', { '휴대폰': p, '관심 시술': '-', '동네': '-', '개인정보 동의': '예', '할인 소식(광고) 받기': f.elements.ad.checked ? '예' : '아니요', '언어': R.lang }, ['사전예약이 접수되었습니다', '2월 10일 오픈 시 문자로 안내해 드리겠습니다.']);
+    var p = tel(f), m = val(f, 'e').toLowerCase(), E = []; if (!/^01[016789]\d{7,8}$/.test(p)) E.push([f.elements.p, '휴대폰 번호를 다시 확인해 주세요']); if (!/^[a-z0-9._%+\-]{1,64}@[a-z0-9\-]+(\.[a-z0-9\-]+)*\.[a-z]{2,}$/.test(m)) E.push([f.elements.e, '이메일 주소를 다시 확인해 주세요']); if (!f.elements.ok.checked) E.push([f.elements.ok, OKM]); if (bad(f, E)) return;
+    send(f, $('pd-c'), '[뷰매담] 손님 사전예약', { '휴대폰': p, '이메일': m, '관심 시술': '-', '동네': '-', '개인정보 동의': '예', '할인 소식(광고) 받기': f.elements.ad.checked ? '예' : '아니요', '언어': R.lang }, ['사전예약이 접수되었습니다', '2월 10일 오픈 시 이메일로 안내해 드리겠습니다.']);
   });
   on('pf-s', function (f) {
     var p = tel(f), k = val(f, 'k'), E = []; if (!val(f, 'n')) E.push([f.elements.n, '매장 이름을 적어 주세요']); if (!/^0\d{8,10}$/.test(p)) E.push([f.elements.p, '연락처를 다시 확인해 주세요']);
